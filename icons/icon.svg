@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Pocket Coaster Tycoon icon">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1b2a" />
+      <stop offset="55%" stop-color="#12263a" />
+      <stop offset="100%" stop-color="#1e3a5f" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#12263a" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3d7a32" />
+      <stop offset="100%" stop-color="#275422" />
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#529e3f" />
+      <stop offset="100%" stop-color="#2f6626" />
+    </linearGradient>
+    <linearGradient id="railOuter" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff4d5a" />
+      <stop offset="55%" stop-color="#e63946" />
+      <stop offset="100%" stop-color="#b91c1c" />
+    </linearGradient>
+    <linearGradient id="support" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4c56a" />
+      <stop offset="100%" stop-color="#c98a32" />
+    </linearGradient>
+  </defs>
+
+  <!-- Twilight navy sky backdrop -->
+  <rect width="512" height="512" fill="url(#sky)" />
+  <rect width="512" height="512" fill="url(#glow)" />
+
+  <!-- Subtle starry dots -->
+  <circle cx="88" cy="84" r="3" fill="#e2e8f0" opacity="0.65" />
+  <circle cx="152" cy="56" r="2.2" fill="#bae6fd" opacity="0.55" />
+  <circle cx="412" cy="78" r="3.2" fill="#fde68a" opacity="0.7" />
+  <circle cx="448" cy="144" r="2" fill="#e2e8f0" opacity="0.5" />
+  <circle cx="66" cy="176" r="2.2" fill="#bae6fd" opacity="0.45" />
+
+  <!-- Rolling park hills -->
+  <path d="M0 398 Q128 338 264 382 T512 370 L512 512 L0 512 Z" fill="url(#hillBack)" />
+  <path d="M0 430 Q140 378 286 420 T512 406 L512 512 L0 512 Z" fill="url(#hillFront)" />
+
+  <!-- Golden steel A-frame support columns -->
+  <g stroke="url(#support)" stroke-width="11" stroke-linecap="round">
+    <line x1="112" y1="358" x2="94" y2="454" />
+    <line x1="168" y1="278" x2="146" y2="446" />
+    <line x1="168" y1="278" x2="196" y2="446" />
+    <line x1="344" y1="278" x2="316" y2="446" />
+    <line x1="344" y1="278" x2="366" y2="446" />
+    <line x1="404" y1="358" x2="420" y2="454" />
+  </g>
+  <g stroke="#d49c45" stroke-width="6" stroke-linecap="round" opacity="0.9">
+    <line x1="154" y1="364" x2="186" y2="364" />
+    <line x1="150" y1="406" x2="191" y2="406" />
+    <line x1="326" y1="364" x2="358" y2="364" />
+    <line x1="321" y1="406" x2="362" y2="406" />
+  </g>
+
+  <!-- Track entry/exit sweep and clothoid vertical loop (back spine) -->
+  <path
+    d="M36 376 C126 376 178 358 228 318 C326 240 344 108 256 108 C168 108 186 240 284 318 C334 358 386 376 476 376"
+    fill="none"
+    stroke="#7f1d1d"
+    stroke-width="34"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Tie rungs pattern via dashed inner spine -->
+  <path
+    d="M36 376 C126 376 178 358 228 318 C326 240 344 108 256 108 C168 108 186 240 284 318 C334 358 386 376 476 376"
+    fill="none"
+    stroke="#450a0a"
+    stroke-width="26"
+    stroke-dasharray="7 13"
+    stroke-linecap="butt"
+  />
+  <!-- Main crimson tubular rail -->
+  <path
+    d="M36 376 C126 376 178 358 228 318 C326 240 344 108 256 108 C168 108 186 240 284 318 C334 358 386 376 476 376"
+    fill="none"
+    stroke="url(#railOuter)"
+    stroke-width="18"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Specular inner highlight rail -->
+  <path
+    d="M36 373 C126 373 178 355 228 315 C326 237 344 105 256 105 C168 105 186 237 284 315 C334 355 386 373 476 373"
+    fill="none"
+    stroke="#ff9aa8"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    opacity="0.9"
+  />
+
+  <!-- Stylized 3-car yellow/white coaster train cresting upper loop -->
+  <g transform="translate(262 110) rotate(6)">
+    <!-- Rear car -->
+    <g transform="translate(-48 7) rotate(-14)">
+      <rect x="-18" y="-12" width="36" height="20" rx="7" fill="#fbbf24" stroke="#78350f" stroke-width="3" />
+      <rect x="-12" y="-8" width="24" height="6" rx="3" fill="#fef3c7" />
+    </g>
+    <!-- Middle car -->
+    <g transform="translate(0 0)">
+      <rect x="-19" y="-12" width="38" height="20" rx="7" fill="#ffd166" stroke="#78350f" stroke-width="3" />
+      <rect x="-13" y="-8" width="26" height="6" rx="3" fill="#ffffff" />
+    </g>
+    <!-- Lead nose car -->
+    <g transform="translate(49 8) rotate(15)">
+      <path d="M-19 -12 L12 -12 C21 -12 25 -5 25 1 C25 6 20 9 12 9 L-19 9 Z" fill="#ffd166" stroke="#78350f" stroke-width="3" />
+      <rect x="-13" y="-8" width="22" height="6" rx="3" fill="#ffffff" />
+      <circle cx="15" cy="-2" r="3" fill="#e63946" />
+    </g>
+  </g>
+</svg>
