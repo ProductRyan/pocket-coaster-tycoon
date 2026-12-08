@@ -1367,24 +1367,15 @@ export async function undoPiece(page: Page, times = 1): Promise<void> {
 }
 
 export async function demolishCoaster(page: Page): Promise<void> {
-  const demolishBtn = page.getByTestId('dock-demolish-btn');
+  await openInspector(page);
+  const demolishBtn = page.getByTestId('inspector-demolish-coaster-btn');
   await expect(demolishBtn).toBeVisible();
-  await expect(demolishBtn).toBeEnabled();
+  await demolishBtn.scrollIntoViewIfNeeded();
   await demolishBtn.click();
 
-  // Handle optional confirmation button inside a dialog if M5 prompts before full demolish
-  const confirmBtn = page
-    .getByRole('button', { name: /confirm|demolish|delete|yes/i })
-    .filter({ hasNotText: /cancel/i });
-  if ((await confirmBtn.count()) > 1) {
-    const dialogConfirm = page
-      .getByRole('dialog')
-      .getByRole('button', { name: /confirm|demolish|delete|yes/i })
-      .first();
-    if (await dialogConfirm.isVisible().catch(() => false)) {
-      await dialogConfirm.click();
-    }
-  }
+  // Confirm 2-tap demolish
+  await expect(demolishBtn).toContainText(/confirm/i);
+  await demolishBtn.click();
   await waitAnimationFrames(page, 2);
 }
 

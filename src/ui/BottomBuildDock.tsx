@@ -41,6 +41,7 @@ export function BottomBuildDock() {
     coasterStatus,
     isCircuitClosed,
     piecesLength,
+    selectedPieceIndex,
     stationLengthTiles,
     cursorSlope,
     cursorBank,
@@ -69,6 +70,7 @@ export function BottomBuildDock() {
         coasterStatus: selected?.status ?? null,
         isCircuitClosed: Boolean(selected?.isCircuitClosed),
         piecesLength: selected?.pieces.length ?? 0,
+        selectedPieceIndex: ws.selectedPieceIndex,
         stationLengthTiles: selected?.stationLengthTiles ?? 0,
         cursorSlope: cursor?.slope ?? null,
         cursorBank: cursor?.bank ?? null,
@@ -96,6 +98,7 @@ export function BottomBuildDock() {
   const setBrakeSpeedMph = useGameStore((s) => s.setBrakeSpeedMph);
   const placeSelectedPiece = useGameStore((s) => s.placeSelectedPiece);
   const undoLastPiece = useGameStore((s) => s.undoLastPiece);
+  const demolishBackToPiece = useGameStore((s) => s.demolishBackToPiece);
   const demolishCoaster = useGameStore((s) => s.demolishCoaster);
   const handleAutoCompleteTap = useGameStore((s) => s.handleAutoCompleteTap);
   const rotateBuildOrigin = useGameStore((s) => s.rotateBuildOrigin);
@@ -107,7 +110,7 @@ export function BottomBuildDock() {
     hasSelectedCoaster && !isCircuitClosed && isRideClosed && ghostValid,
   );
   const canUndo = hasSelectedCoaster && piecesLength > 0;
-  const canDemolish = hasSelectedCoaster;
+  const canDeleteSection = hasSelectedCoaster;
   const canAutoComplete = Boolean(
     hasSelectedCoaster &&
       !isCircuitClosed &&
@@ -346,9 +349,34 @@ export function BottomBuildDock() {
           <button
             type="button"
             data-testid="dock-demolish-btn"
-            aria-label="Demolish coaster"
-            disabled={!canDemolish}
-            onClick={() => demolishCoaster()}
+            aria-label={
+              selectedPieceIndex !== null && selectedPieceIndex < piecesLength
+                ? `Delete from section #${selectedPieceIndex + 1}`
+                : piecesLength > 0
+                  ? 'Delete current track section'
+                  : 'Remove empty coaster'
+            }
+            title={
+              selectedPieceIndex !== null && selectedPieceIndex < piecesLength
+                ? `Delete from section #${selectedPieceIndex + 1}`
+                : piecesLength > 0
+                  ? 'Delete current track section'
+                  : 'Remove empty coaster'
+            }
+            disabled={!canDeleteSection}
+            onClick={() => {
+              if (
+                selectedPieceIndex !== null &&
+                selectedPieceIndex >= 0 &&
+                selectedPieceIndex < piecesLength
+              ) {
+                demolishBackToPiece(selectedPieceIndex);
+              } else if (piecesLength > 0) {
+                undoLastPiece();
+              } else {
+                demolishCoaster();
+              }
+            }}
             className="hit-target flex h-11 min-w-[44px] items-center justify-center rounded-xl border border-rose-500/60 bg-rose-950/75 px-1.5 text-rose-200 active:scale-95 disabled:opacity-35 short-landscape:w-11 short-landscape:px-0"
           >
             <Trash2 className="h-4 w-4" aria-hidden="true" />

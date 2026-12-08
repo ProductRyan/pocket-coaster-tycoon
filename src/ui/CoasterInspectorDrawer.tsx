@@ -5,6 +5,7 @@ import {
   Palette,
   RefreshCw,
   Scissors,
+  Trash2,
   Wrench,
   X,
 } from 'lucide-react';
@@ -270,11 +271,17 @@ function CoasterInspectorDrawerContent() {
   const callMechanic = useGameStore((s) => s.callMechanic);
   const refurbishCoaster = useGameStore((s) => s.refurbishCoaster);
   const demolishBackToPiece = useGameStore((s) => s.demolishBackToPiece);
+  const demolishCoaster = useGameStore((s) => s.demolishCoaster);
   const toggleGForceOverlay = useGameStore((s) => s.toggleGForceOverlay);
   const setCoasterPickerOpen = useGameStore((s) => s.setCoasterPickerOpen);
 
   const [editingName, setEditingName] = useState(false);
   const [nameDraft, setNameDraft] = useState('');
+  const [confirmDemolish, setConfirmDemolish] = useState(false);
+
+  useEffect(() => {
+    setConfirmDemolish(false);
+  }, [snap?.coasterId]);
 
   useEffect(() => {
     if (!inspectorOpen) return;
@@ -971,6 +978,43 @@ function CoasterInspectorDrawerContent() {
 
         {/* Guest Thoughts */}
         <CoasterGuestThoughts coasterId={snap.coasterId} />
+
+        {/* Demolish Entire Coaster (2-tap safety confirm) */}
+        <div className="mt-3 border-t border-slate-800 pt-3">
+          {confirmDemolish ? (
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                data-testid="inspector-demolish-coaster-btn"
+                onClick={() => {
+                  demolishCoaster(snap.coasterId);
+                  setConfirmDemolish(false);
+                }}
+                className="hit-target flex h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-rose-400 bg-rose-600 px-3 text-xs font-extrabold text-white active:scale-95"
+              >
+                <Trash2 className="h-4 w-4" aria-hidden="true" />
+                Confirm Demolish Entire Coaster
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmDemolish(false)}
+                className="hit-target flex h-11 items-center justify-center rounded-xl border border-slate-600 bg-slate-800 px-3 text-xs font-bold text-slate-200 active:scale-95"
+              >
+                Cancel
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              data-testid="inspector-demolish-coaster-btn"
+              onClick={() => setConfirmDemolish(true)}
+              className="hit-target flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-rose-500/50 bg-rose-950/50 px-3 text-xs font-bold text-rose-200 active:scale-95"
+            >
+              <Trash2 className="h-4 w-4" aria-hidden="true" />
+              Demolish Entire Coaster
+            </button>
+          )}
+        </div>
       </section>
     </div>
   );
