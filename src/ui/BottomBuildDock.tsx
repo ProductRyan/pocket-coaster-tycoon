@@ -14,9 +14,13 @@ import {
 import { useShallow } from 'zustand/react/shallow';
 import { isPieceAllowedForCoaster } from '@engine/coasters';
 import { formatCurrency } from '@engine/economy';
-import { getTrackPiecesByCategory } from '@engine/trackCatalog';
+import {
+  getTrackPieceSpec,
+  getTrackPiecesByCategory,
+} from '@engine/trackCatalog';
 import type { TrackPieceCategory } from '@engine/types';
 import { useGameStore } from '@store/useGameStore';
+import { TrackPieceIcon } from './TrackPieceIcon';
 
 const CATEGORY_TABS: readonly {
   id: TrackPieceCategory;
@@ -127,6 +131,11 @@ export function BottomBuildDock() {
       )
     : allCategoryPieces;
 
+  const selectedSpec = getTrackPieceSpec(selectedPieceType);
+  const showSelectedLabel = Boolean(
+    hasSelectedCoaster && !isCircuitClosed && isRideClosed,
+  );
+
   const invalidReason =
     autoCompleteError ??
     (hasSelectedCoaster && !isCircuitClosed && hasGhost && !ghostValid && ghostReason
@@ -135,9 +144,17 @@ export function BottomBuildDock() {
 
   return (
     <div className="pointer-events-none relative z-20 flex w-full flex-col">
-      {/* Floating Reason / Brake Speed / Origin Direction Chips */}
-      {(invalidReason || canRotateOrigin || showBrakeSpeedControl) && (
+      {/* Floating Reason / Brake Speed / Origin Direction / Selected Piece Chips */}
+      {(invalidReason || canRotateOrigin || showBrakeSpeedControl || showSelectedLabel) && (
         <div className="pointer-events-none flex w-full flex-wrap items-center justify-center gap-1.5 px-2 pb-1">
+          {showSelectedLabel && (
+            <div
+              data-testid="dock-selected-piece-label"
+              className="pointer-events-auto rounded-full border border-slate-600/80 bg-slate-900/90 px-2.5 py-0.5 text-[11px] font-semibold text-slate-200 shadow"
+            >
+              {selectedSpec.label}
+            </div>
+          )}
           {canRotateOrigin && (
             <button
               type="button"
@@ -230,9 +247,9 @@ export function BottomBuildDock() {
           })}
         </div>
 
-        {/* Scrollable Track Piece Strip */}
+        {/* Scrollable Track Piece Icon Strip */}
         <div
-          className="no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto short-landscape:flex-1"
+          className="no-scrollbar flex min-w-0 items-center gap-1.5 overflow-x-auto short-landscape:flex-1"
           role="group"
           aria-label="Track Pieces"
         >
@@ -254,17 +271,18 @@ export function BottomBuildDock() {
                 type="button"
                 data-testid={`piece-${spec.type}`}
                 aria-label={spec.label}
+                title={spec.label}
                 aria-pressed={isSelected}
                 onClick={() => setSelectedPieceType(spec.type)}
-                className={`hit-target flex h-11 min-w-[44px] shrink-0 flex-col items-center justify-center rounded-xl border px-2 text-[10px] font-semibold leading-tight active:scale-95 ${
+                className={`hit-target flex h-11 w-11 min-w-[44px] shrink-0 items-center justify-center rounded-xl border active:scale-95 ${
                   isSelected
-                    ? 'border-sky-400 bg-sky-500/30 text-white shadow-sm'
+                    ? 'border-sky-400 bg-sky-500/30 text-white shadow-sm ring-1 ring-sky-400/50'
                     : looksLegal
                       ? 'border-slate-600/80 bg-slate-800/95 text-slate-100'
-                      : 'border-dashed border-slate-700 bg-slate-900/80 text-slate-400 opacity-70'
+                      : 'border-dashed border-slate-700 bg-slate-900/80 text-slate-400 opacity-55'
                 }`}
               >
-                <span className="max-w-[78px] truncate">{spec.shortLabel}</span>
+                <TrackPieceIcon type={spec.type} className="h-7 w-7" />
               </button>
             );
           })}
