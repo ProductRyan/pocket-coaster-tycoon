@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@custom-variant short-landscape (@media (orientation: landscape) and (max-height: 520px));
+
+:root {
+  --bg-shell: #12263a;
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-shell);
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+#root {
+  position: fixed;
+  inset: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+button,
+[role="button"],
+a,
+input,
+select,
+label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.touch-canvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.scroll-sheet {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.safe-top {
+  padding-top: max(8px, env(safe-area-inset-top, 0px));
+}
+
+.safe-bottom {
+  padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+}
+
+.safe-x {
+  padding-left: max(10px, env(safe-area-inset-left, 0px));
+  padding-right: max(10px, env(safe-area-inset-right, 0px));
+}
+
+.hit-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Compact iPhone Landscape HUD rules (734x343) */
+.hud-top-bar {
+  padding-top: max(6px, env(safe-area-inset-top, 0px));
+  padding-bottom: 6px;
+}
+
+.hud-bottom-dock {
+  padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+}
+
+.cam-cluster-left,
+.cam-cluster-right {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .hud-top-bar {
+    padding-top: max(3px, env(safe-area-inset-top, 0px));
+    padding-bottom: 3px;
+  }
+
+  .hud-bottom-dock {
+    padding-top: 4px;
+    padding-bottom: max(4px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .cam-cluster-left {
+    display: grid;
+    grid-template-columns: repeat(2, 44px);
+    gap: 4px;
+  }
+
+  .cam-cluster-right {
+    display: grid;
+    grid-template-columns: repeat(2, 44px);
+    gap: 4px;
+  }
+}
+
