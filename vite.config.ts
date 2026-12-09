@@ -68,6 +68,7 @@ export default defineConfig({
         skipWaiting: true,
         navigateFallback: 'index.html',
         navigateFallbackDenylist: [/making-of\.html$/],
+        globIgnores: ['making-of.html'],
       },
     }),
   ],
