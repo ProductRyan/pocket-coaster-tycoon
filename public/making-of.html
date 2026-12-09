@@ -46,7 +46,7 @@ svg.track{width:100%;height:90px;margin:10px 0}
 <div class="grid">
 <div class="card stat"><b>1</b><span>initial prompt</span></div>
 <div class="card stat"><b>3</b><span>clarifying answers</span></div>
-<div class="card stat"><b>~11</b><span>material follow-up prompts (policy, features, UX fixes, deploy)</span></div>
+<div class="card stat"><b>~11</b><span>material follow-ups: ~8 product/UX/deploy prompts came <b>only at the end, after you started playtesting</b>; ~3 were mid-build model-cost directives</span></div>
 <div class="card stat"><b>~25</b><span>pure "continue" nudges (quota stops &amp; restarts)</span></div>
 <div class="card stat"><b>155</b><span>agent work folders on disk (measured)</span></div>
 <div class="card stat"><b>~10</b><span>peak simultaneous agents (estimate)</span></div>
@@ -55,6 +55,10 @@ svg.track{width:100%;height:90px;margin:10px 0}
 </div>
 
 <h2>3 · The agent team</h2>
+<div class="grid" style="margin-bottom:14px">
+<div class="card" style="border-color:var(--vio)"><b style="color:var(--vio)">Sentinel — the receptionist</b><br>Ultra-light. Talks to you, records your requests, reports progress, restarts the orchestrator if it dies, and runs the final audit. Never writes code or makes technical decisions. Think: account manager.</div>
+<div class="card" style="border-color:var(--sky)"><b style="color:var(--sky)">Orchestrator — the project lead</b><br>Plans the work, splits it into milestones, hires sub-orchestrators and workers, decides what's “done”, and writes handoff notes for its successor. Runs on the strongest model. Think: engineering manager.</div>
+<div class="card" style="border-color:#4ade80"><b style="color:#4ade80">Worker — the specialist</b><br>Gets one narrow brief (e.g. “build the physics engine” or “review this milestone”), does it, reports back, and disappears. Runs on a cheaper model. Builders write code; verifiers try to break it. Think: IC on a sprint task.</div></div>
 <div class="card org">
 <div class="node" style="border-color:var(--amb)"><b>You</b> · vision, taste, product calls</div><div class="ln"></div>
 <div class="node" style="border-color:var(--vio)"><b>Sentinel</b> ×12 · relays, never codes, runs the final audit</div><div class="ln"></div>
