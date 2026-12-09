@@ -128,11 +128,28 @@ export function BottomBuildDock() {
   );
 
   const allCategoryPieces = getTrackPiecesByCategory(activeCategory);
-  const visiblePieces = coasterType
-    ? allCategoryPieces.filter((spec) =>
-        isPieceAllowedForCoaster(coasterType, spec.type),
-      )
-    : allCategoryPieces;
+  const visiblePieces = allCategoryPieces.filter((spec) => {
+    if (coasterType && !isPieceAllowedForCoaster(coasterType, spec.type)) {
+      return false;
+    }
+    if (
+      hasSelectedCoaster &&
+      !isCircuitClosed &&
+      cursorSlope !== null &&
+      cursorBank !== null
+    ) {
+      if (spec.entrySlope !== cursorSlope || spec.entryBank !== cursorBank) {
+        return false;
+      }
+      const stationBlocked =
+        (stationLengthTiles < 3 && spec.type !== 'station') ||
+        (piecesLength > stationLengthTiles && spec.type === 'station');
+      if (stationBlocked) {
+        return false;
+      }
+    }
+    return true;
+  });
 
   const selectedSpec = getTrackPieceSpec(selectedPieceType);
   const showSelectedLabel = Boolean(
@@ -256,39 +273,40 @@ export function BottomBuildDock() {
           role="group"
           aria-label="Track Pieces"
         >
-          {visiblePieces.map((spec) => {
-            const isSelected = selectedPieceType === spec.type;
-            const transitionCompatible =
-              cursorSlope === null ||
-              cursorBank === null ||
-              (spec.entrySlope === cursorSlope && spec.entryBank === cursorBank);
-            const stationBlocked =
-              hasSelectedCoaster &&
-              ((stationLengthTiles < 3 && spec.type !== 'station') ||
-                (piecesLength > stationLengthTiles && spec.type === 'station'));
-            const looksLegal = transitionCompatible && !stationBlocked;
+          {visiblePieces.length === 0 ? (
+            <div className="flex h-11 items-center px-2 text-[11px] font-medium text-slate-400">
+              {hasSelectedCoaster && stationLengthTiles < 3
+                ? `Place ${3 - stationLengthTiles} more station tile${3 - stationLengthTiles === 1 ? '' : 's'} first`
+                : cursorBank !== 0 && cursorBank !== null
+                  ? 'Return to flat bank first'
+                  : cursorSlope !== 0 && cursorSlope !== null
+                    ? 'Level out to flat slope first'
+                    : 'No compatible pieces in this tab'}
+            </div>
+          ) : (
+            visiblePieces.map((spec) => {
+              const isSelected = selectedPieceType === spec.type;
 
-            return (
-              <button
-                key={spec.type}
-                type="button"
-                data-testid={`piece-${spec.type}`}
-                aria-label={spec.label}
-                title={spec.label}
-                aria-pressed={isSelected}
-                onClick={() => setSelectedPieceType(spec.type)}
-                className={`hit-target flex h-11 w-11 min-w-[44px] shrink-0 items-center justify-center rounded-xl border active:scale-95 ${
-                  isSelected
-                    ? 'border-sky-400 bg-sky-500/30 text-white shadow-sm ring-1 ring-sky-400/50'
-                    : looksLegal
-                      ? 'border-slate-600/80 bg-slate-800/95 text-slate-100'
-                      : 'border-dashed border-slate-700 bg-slate-900/80 text-slate-400 opacity-55'
-                }`}
-              >
-                <TrackPieceIcon type={spec.type} className="h-7 w-7" />
-              </button>
-            );
-          })}
+              return (
+                <button
+                  key={spec.type}
+                  type="button"
+                  data-testid={`piece-${spec.type}`}
+                  aria-label={spec.label}
+                  title={spec.label}
+                  aria-pressed={isSelected}
+                  onClick={() => setSelectedPieceType(spec.type)}
+                  className={`hit-target flex h-11 w-11 min-w-[44px] shrink-0 items-center justify-center rounded-xl border active:scale-95 ${
+                    isSelected
+                      ? 'border-sky-400 bg-sky-500/30 text-white shadow-sm ring-1 ring-sky-400/50'
+                      : 'border-slate-600/80 bg-slate-800/95 text-slate-100'
+                  }`}
+                >
+                  <TrackPieceIcon type={spec.type} className="h-7 w-7" />
+                </button>
+              );
+            })
+          )}
         </div>
 
         {/* Primary Action Row */}
