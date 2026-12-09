@@ -127,29 +127,35 @@ export function BottomBuildDock() {
       (selectedPieceType === 'brakes' || selectedPieceType === 'block_brakes'),
   );
 
-  const allCategoryPieces = getTrackPiecesByCategory(activeCategory);
-  const visiblePieces = allCategoryPieces.filter((spec) => {
-    if (coasterType && !isPieceAllowedForCoaster(coasterType, spec.type)) {
-      return false;
-    }
-    if (
-      hasSelectedCoaster &&
-      !isCircuitClosed &&
-      cursorSlope !== null &&
-      cursorBank !== null
-    ) {
-      if (spec.entrySlope !== cursorSlope || spec.entryBank !== cursorBank) {
+  const orderedCategories: readonly TrackPieceCategory[] = [
+    activeCategory,
+    ...CATEGORY_TABS.map((t) => t.id).filter((id) => id !== activeCategory),
+  ];
+
+  const visiblePieces = orderedCategories.flatMap((cat) =>
+    getTrackPiecesByCategory(cat).filter((spec) => {
+      if (coasterType && !isPieceAllowedForCoaster(coasterType, spec.type)) {
         return false;
       }
-      const stationBlocked =
-        (stationLengthTiles < 3 && spec.type !== 'station') ||
-        (piecesLength > stationLengthTiles && spec.type === 'station');
-      if (stationBlocked) {
-        return false;
+      if (
+        hasSelectedCoaster &&
+        !isCircuitClosed &&
+        cursorSlope !== null &&
+        cursorBank !== null
+      ) {
+        if (spec.entrySlope !== cursorSlope || spec.entryBank !== cursorBank) {
+          return false;
+        }
+        const stationBlocked =
+          (stationLengthTiles < 3 && spec.type !== 'station') ||
+          (piecesLength > stationLengthTiles && spec.type === 'station');
+        if (stationBlocked) {
+          return false;
+        }
       }
-    }
-    return true;
-  });
+      return true;
+    }),
+  );
 
   const selectedSpec = getTrackPieceSpec(selectedPieceType);
   const showSelectedLabel = Boolean(

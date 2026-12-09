@@ -23,8 +23,8 @@ export default defineConfig({
         'icons/icon-512-maskable.png',
       ],
       manifest: {
-        name: 'Pocket Coaster Tycoon',
-        short_name: 'CoasterTycoon',
+        name: 'Coaster',
+        short_name: 'Coaster',
         description:
           'Classic RCT-inspired isometric 2.5D roller coaster builder, physics and business simulator optimized for iPhone.',
         display: 'standalone',
