@@ -930,7 +930,7 @@ export async function verifyPwaManifestIconsAndOffline(
     icons?: Array<{ src: string; sizes?: string; type?: string; purpose?: string }>;
   };
 
-  expect(manifest.name).toBe('Pocket Coaster Tycoon');
+  expect(manifest.name).toBe('Coaster');
   expect(manifest.display).toBe('standalone');
   const icons = manifest.icons ?? [];
   expect(
