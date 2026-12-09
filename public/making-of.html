@@ -40,13 +40,13 @@ svg.track{width:100%;height:90px;margin:10px 0}
 <h2>1 · The initial prompt</h2>
 <div class="ticket"><small>ADMIT ONE · 30 NOV 11:30 PM</small>
 /goal i love roller coaster tycoon and i want to just build coasters and simulate their physics and business properties using rct rules in a mobile-focused game / use /teamwork to build it while i sleep. / optimize for my iphone / ask 3 questions before you start</div>
-<p class="note">Four moves in one prompt: a clear passion (RCT), a hard constraint (iPhone), an autonomy mode (<code>/goal</code> + <code>/teamwork</code>), and a cheap alignment step (3 questions). The answers — iPhone PWA with isometric 2.5D; 5 classic coaster types with G-forces and E/I/N ratings; sandbox + challenges with economy — were all "recommended defaults".</p>
+<p class="note">Four moves in one prompt: a clear passion (RCT), a hard constraint (iPhone), an autonomy mode (<code>/goal</code> + <code>/teamwork</code>), and a cheap alignment step (3 questions). Ryan's answers — iPhone PWA with isometric 2.5D; 5 classic coaster types with G-forces and E/I/N ratings; sandbox + challenges with economy — were all "recommended defaults".</p>
 
 <h2>2 · By the numbers</h2>
 <div class="grid">
 <div class="card stat"><b>1</b><span>initial prompt</span></div>
 <div class="card stat"><b>3</b><span>clarifying answers</span></div>
-<div class="card stat"><b>~11</b><span>material follow-ups: ~8 product/UX/deploy prompts came <b>only at the end, after you started playtesting</b>; ~3 were mid-build model-cost directives</span></div>
+<div class="card stat"><b>~11</b><span>material follow-ups: ~8 product/UX/deploy prompts came <b>only at the end, after Ryan started playtesting</b>; ~3 were mid-build model-cost directives</span></div>
 <div class="card stat"><b>~25</b><span>pure "continue" nudges (quota stops &amp; restarts)</span></div>
 <div class="card stat"><b>155</b><span>agent work folders on disk (measured)</span></div>
 <div class="card stat"><b>~10</b><span>peak simultaneous agents (estimate)</span></div>
@@ -64,11 +64,11 @@ svg.track{width:100%;height:90px;margin:10px 0}
 
 <h2>3 · The agent team</h2>
 <div class="grid" style="margin-bottom:14px">
-<div class="card" style="border-color:var(--vio)"><b style="color:var(--vio)">Sentinel — the receptionist</b><br>Ultra-light. Talks to you, records your requests, reports progress, restarts the orchestrator if it dies, and runs the final audit. Never writes code or makes technical decisions. Think: account manager.</div>
+<div class="card" style="border-color:var(--vio)"><b style="color:var(--vio)">Sentinel — the receptionist</b><br>Ultra-light. Talks to the human, records their requests, reports progress, restarts the orchestrator if it dies, and runs the final audit. Never writes code or makes technical decisions. Think: account manager.</div>
 <div class="card" style="border-color:var(--sky)"><b style="color:var(--sky)">Orchestrator — the project lead</b><br>Plans the work, splits it into milestones, hires sub-orchestrators and workers, decides what's “done”, and writes handoff notes for its successor. Runs on the strongest model. Think: engineering manager.</div>
 <div class="card" style="border-color:#4ade80"><b style="color:#4ade80">Worker — the specialist</b><br>Gets one narrow brief (e.g. “build the physics engine” or “review this milestone”), does it, reports back, and disappears. Runs on a cheaper model. Builders write code; verifiers try to break it. Think: IC on a sprint task.</div></div>
 <div class="card org">
-<div class="node" style="border-color:var(--amb)"><b>You</b> · vision, taste, product calls</div><div class="ln"></div>
+<div class="node" style="border-color:var(--amb)"><b>Ryan</b> · vision, taste, product calls</div><div class="ln"></div>
 <div class="node" style="border-color:var(--vio)"><b>Sentinel</b> ×12 · relays, never codes, runs the final audit</div><div class="ln"></div>
 <div class="node" style="border-color:var(--sky)"><b>Project Orchestrator</b> ×13 · plans, dispatches, hands off to successor</div><div class="ln"></div>
 <div class="node" style="border-color:var(--teal)"><b>Sub-Orchestrators</b> ×~15 · one per milestone M1–M6 + E2E</div><div class="ln"></div>
@@ -87,16 +87,16 @@ svg.track{width:100%;height:90px;margin:10px 0}
 <tr><td>Building, tests, verification</td><td><span class="tag" style="color:var(--teal)">"hydrogen" = flash</span></td></tr>
 <tr><td>Stretches on your chat model</td><td><span class="tag" style="color:var(--amb)">inherit (Gemini / Claude Sonnet)</span></td></tr>
 <tr><td>Post-M6 features &amp; deploys</td><td><span class="tag">main agent directly</span></td></tr></table>
-<p class="note">Honest caveat: you asked for Claude Sonnet workers when Gemini quota ran out, but the subagent launcher only exposes inherit/pro/flash/flash_lite, so Sonnet could only be used by switching the chat model. Quota walls were hit repeatedly on both providers.</p></div>
+<p class="note">Honest caveat: Ryan asked for Claude Sonnet workers when Gemini quota ran out, but the subagent launcher only exposes inherit/pro/flash/flash_lite, so Sonnet could only be used by switching the chat model. Quota walls were hit repeatedly on both providers.</p></div>
 
 <h2>5 · Who made the decisions?</h2>
 <div class="card">
-<div class="split"><div style="width:7%;background:var(--amb);color:#3b2a05">You ~7%</div><div style="width:93%;background:var(--teal);color:#06302b">Agent team ~93%</div></div>
+<div class="split"><div style="width:7%;background:var(--amb);color:#3b2a05">Ryan ~7%</div><div style="width:93%;background:var(--teal);color:#06302b">Agent team ~93%</div></div>
 <p><b>Estimate, not a measurement.</b> Rubric: I counted discrete design/implementation decisions (a stack choice, a physics formula, a catalog piece, a test strategy, a UX behaviour). By count, agents made roughly 9 in 10+.</p>
 <div class="grid">
-<div><b style="color:var(--amb)">You decided</b><br>Genre &amp; platform · iPhone-first · 3 scope answers · model/cost policy · icons instead of labels · delete only current section · only legal next pieces (then: show all legal) · AI coaster designer · PWA frame lock · rename to “Coaster” · ship to GitHub Pages</div>
+<div><b style="color:var(--amb)">Ryan decided</b><br>Genre &amp; platform · iPhone-first · 3 scope answers · model/cost policy · icons instead of labels · delete only current section · only legal next pieces (then: show all legal) · AI coaster designer · PWA frame lock · rename to “Coaster” · ship to GitHub Pages</div>
 <div><b style="color:var(--teal)">Agents decided</b><br>Architecture &amp; stack · OpenRCT2-faithful physics &amp; ratings · 56-piece track catalog · economy &amp; ride-age · 6 challenges · 5 blueprints · renderer · 4-tier test plan · all verification gates · hundreds of bug fixes</div></div>
-<p class="note">Your ~7% was small in count but high leverage: every one set direction, and the screenshots you sent were the most efficient feedback in the project. Note the later features (AI designer, PWA fixes) were built by the main agent directly with you in the loop, so those had a higher human share.</p></div>
+<p class="note">Ryan's ~7% was small in count but high leverage: every one set direction, and the screenshots he sent were the most efficient feedback in the project. Note the later features (AI designer, PWA fixes) were built by the main agent directly with Ryan in the loop, so those had a higher human share.</p></div>
 
 <h2>6 · Harness features used</h2>
 <div class="card">
@@ -125,7 +125,7 @@ svg.track{width:100%;height:90px;margin:10px 0}
 </div>
 
 <h2>9 · The result</h2>
-<div class="card" style="border:2px solid var(--amb);background:#2a2410;margin-top:14px"><b style="color:var(--amb)">⚠ The final audit never ran — and that's a PM lesson.</b><br>The team's last gate (the Victory Audit and Tier-5 tests) was skipped because I got greedy: I wanted to see the output before my second week of quota ran out, so I stopped the team and played the game instead. Everything after that was built directly with me in the loop. <i>Lesson: when you're quota-limited, budget the verification step first. Impatience is a real cost line.</i></div>
+<div class="card" style="border:2px solid var(--amb);background:#2a2410;margin-top:14px"><b style="color:var(--amb)">⚠ The final audit never ran — and that's a PM lesson.</b><br>The team's last gate (the Victory Audit and Tier-5 tests) was skipped because Ryan got greedy: he wanted to see the output before his second week of quota ran out, so he stopped the team and played the game instead. Everything after that was built directly with Ryan in the loop. <i>Lesson: when you're quota-limited, budget the verification step first. Impatience is a real cost line.</i></div>
 <div class="card">
 <p>A installable iPhone PWA: 5 coaster types, 56 track pieces, 6 challenges, 5 starter blueprints, physics &amp; E/I/N ratings, economy, sound, offline play, and an AI coaster designer.</p>
 <p><a class="btn" href="./">▶ Play Coaster</a> &nbsp; <a href="https://github.com/ProductRyan/pocket-coaster-tycoon">Source on GitHub</a></p>
@@ -136,10 +136,10 @@ svg.track{width:100%;height:90px;margin:10px 0}
 <li><b>Separate the builders from the judges.</b> Instruct: “The agent that writes a feature may not be the one that approves it.” Use independent reviewers who never saw the implementation.</li>
 <li><b>Write the tests from the spec, in parallel.</b> Have a second track write opaque-box end-to-end tests from a contract (IDs, behaviours) while builders code. It catches what the builder's own tests would miss.</li>
 <li><b>Hire adversaries.</b> Ask for challengers whose job is to break it: edge cases, bad input, race conditions, odd devices. In this build they found real crashes the builders missed.</li>
-<li><b>Verify on the real target.</b> Name the device and conditions (“iPhone Safari, portrait and landscape, installed as a PWA”) and require emulated runs there. Several of your later bug reports were exactly the gaps emulation couldn't see.</li>
+<li><b>Verify on the real target.</b> Name the device and conditions (“iPhone Safari, portrait and landscape, installed as a PWA”) and require emulated runs there. Several of Ryan's later bug reports were exactly the gaps emulation couldn't see.</li>
 <li><b>Anchor to a source of truth.</b> “Use RCT rules” became “mine the OpenRCT2 source for formulas” — evaluation against a reference, not opinion.</li>
 <li><b>Gate in waves until unanimous.</b> Require reviewers to approve at each milestone; any rejection triggers fix-and-recheck. Don't let work advance on a majority.</li>
-<li><b>Evaluate the experience, not just the code.</b> Add a human-style pass: “Play it for ten minutes. What confuses a first-time user?” Ask for screenshots and a usability critique. The icons-vs-truncated-text issue was one only your eyes caught, so budget for it earlier.</li>
+<li><b>Evaluate the experience, not just the code.</b> Add a human-style pass: “Play it for ten minutes. What confuses a first-time user?” Ask for screenshots and a usability critique. The icons-vs-truncated-text issue was one only a human's eyes caught, so budget for it earlier.</li>
 <li><b>Keep an audit trail.</b> Require written handoffs, test counts and a pass/fail report per gate so you can see what was and wasn't checked.</li>
 <li><b>Reserve budget for the final audit.</b> Ask the team to plan its quota so the last independent audit always runs. Here it didn't, and that is the one known hole.</li>
 <li><b>Cost policy:</b> expensive model plans and judges, cheap models build.</li></ol>
