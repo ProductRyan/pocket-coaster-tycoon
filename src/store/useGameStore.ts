@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { generateAiCoaster as buildAiCoasterBlueprint } from '@engine/aiCoasterGenerator';
 import {
   exportBlueprintJson,
   importBlueprintJson,
@@ -323,8 +324,11 @@ export interface GameStoreState {
   startChallenge: (challengeId: string) => ActionResult;
   keepPlayingAfterWin: () => void;
 
-  // Blueprints
+  // Blueprints & AI Coaster Designer
   loadBlueprint: (blueprint: SavedBlueprintV1) => ActionResult;
+  generateAiCoaster: (prompt: string) => ActionResult & { summary?: string; coasterId?: string };
+  selectTrackPiece: (coasterId: string, pieceIndex: number | null) => void;
+  editFromTrackSection: (coasterId: string, pieceIndex: number) => ActionResult;
   exportSelectedBlueprintJson: () => { ok: true; json: string } | { ok: false; error: string };
   importBlueprintFromJson: (rawJson: string) => BlueprintImportResult;
   deleteBlueprint: (blueprintId: string) => void;
@@ -1437,6 +1441,74 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         autoCompleteError: null,
       });
       get().centerCameraOnSelected();
+      return { ok: true };
+    },
+
+    generateAiCoaster: (prompt) => {
+      const snap = world.getRenderSnapshot();
+      const existingPieces = snap.coasters.flatMap((c) => c.pieces);
+      const generated = buildAiCoasterBlueprint(prompt, snap.terrain, existingPieces);
+      if (!generated) {
+        triggerHaptic('error');
+        return {
+          ok: false,
+          reason: 'Could not fit that coaster layout in the available park space. Try a more compact design or clear a spot.',
+        };
+      }
+      const res = world.loadBlueprint(generated.blueprint, generated.origin);
+      if (!res.ok) {
+        triggerHaptic('error');
+        return { ok: false, reason: res.reason };
+      }
+      playBuild();
+      triggerHaptic('build');
+      persistCurrentPark(false, true);
+      syncSnapshot({
+        coasterPickerOpen: false,
+        inspectorOpen: true,
+        autoCompleteConfirmPending: false,
+        autoCompleteError: null,
+      });
+      get().centerCameraOnSelected();
+      return {
+        ok: true,
+        summary: generated.summary,
+        coasterId: res.coaster.id,
+      };
+    },
+
+    selectTrackPiece: (coasterId, pieceIndex) => {
+      world.selectTrackPieceIndex(coasterId, pieceIndex);
+      if (pieceIndex !== null) {
+        const snap = world.getRenderSnapshot();
+        const coaster = snap.coasters.find((c) => c.id === coasterId);
+        const piece = coaster?.pieces[pieceIndex];
+        if (piece) {
+          canvasController?.centerOn(piece.entry.x, piece.entry.y, piece.entry.z);
+        }
+      }
+      syncSnapshot();
+    },
+
+    editFromTrackSection: (coasterId, pieceIndex) => {
+      world.selectCoaster(coasterId);
+      const res = world.demolishBackToPiece(pieceIndex);
+      if (!res.ok) {
+        triggerHaptic('error');
+        return { ok: false, reason: 'Unable to edit from that track section.' };
+      }
+      const cursor = world.getRenderSnapshot().buildCursor;
+      if (cursor) {
+        canvasController?.centerOn(cursor.x, cursor.y, cursor.z);
+      }
+      playDemolish();
+      triggerHaptic('tap');
+      scheduleDebouncedPersist(true);
+      syncSnapshot({
+        inspectorOpen: false,
+        autoCompleteConfirmPending: false,
+        autoCompleteError: null,
+      });
       return { ok: true };
     },
 

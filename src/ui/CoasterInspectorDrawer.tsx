@@ -2,6 +2,8 @@ import { memo, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Palette,
   RefreshCw,
   Scissors,
@@ -9,6 +11,7 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
+import { TrackPieceIcon } from './TrackPieceIcon';
 import { useShallow } from 'zustand/react/shallow';
 import { getCoasterConfig, WORLD_SCALE } from '@engine/coasters';
 import {
@@ -211,10 +214,6 @@ function CoasterInspectorDrawerContent() {
       const canRefurbish =
         coaster.pieces.length > 0 &&
         (ws.finance.infiniteMoney || ws.finance.cashCents >= refurbishCost);
-      const selectedPiece =
-        ws.selectedPieceIndex !== null
-          ? (coaster.pieces[ws.selectedPieceIndex] ?? null)
-          : null;
       return {
         hasCoaster: true as const,
         coasterId: coaster.id,
@@ -252,10 +251,6 @@ function CoasterInspectorDrawerContent() {
         liftSpeedMph: op.liftSpeedMph,
         useCableLift: op.useCableLift,
         loadRule: op.loadRule,
-        selectedPieceIdx: selectedPiece ? selectedPiece.index : null,
-        selectedPieceType: selectedPiece ? selectedPiece.type : null,
-        selectedPieceEntryZ: selectedPiece ? selectedPiece.entry.z : 0,
-        selectedPieceChainLift: selectedPiece ? selectedPiece.chainLift : false,
       };
     }),
   );
@@ -270,7 +265,6 @@ function CoasterInspectorDrawerContent() {
   const setInspectionInterval = useGameStore((s) => s.setInspectionInterval);
   const callMechanic = useGameStore((s) => s.callMechanic);
   const refurbishCoaster = useGameStore((s) => s.refurbishCoaster);
-  const demolishBackToPiece = useGameStore((s) => s.demolishBackToPiece);
   const demolishCoaster = useGameStore((s) => s.demolishCoaster);
   const toggleGForceOverlay = useGameStore((s) => s.toggleGForceOverlay);
   const setCoasterPickerOpen = useGameStore((s) => s.setCoasterPickerOpen);
@@ -920,29 +914,8 @@ function CoasterInspectorDrawerContent() {
           </div>
         </div>
 
-        {/* Selected Track Segment Action (UX-08) */}
-        {snap.selectedPieceIdx !== null && snap.selectedPieceType !== null && (
-          <div className="mb-3 flex items-center justify-between gap-2 rounded-xl border border-sky-500/40 bg-sky-950/35 p-2.5 text-xs">
-            <div>
-              <div className="font-bold text-sky-200">
-                Segment #{snap.selectedPieceIdx + 1}:{' '}
-                {getTrackPieceSpec(snap.selectedPieceType).label}
-              </div>
-              <div className="text-[11px] text-slate-400">
-                Height {snap.selectedPieceEntryZ} wz ·{' '}
-                {snap.selectedPieceChainLift ? 'Chain Lift' : 'Unpowered'}
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => demolishBackToPiece(snap.selectedPieceIdx!)}
-              className="hit-target flex items-center gap-1 rounded-xl border border-rose-500/60 bg-rose-950/75 px-3 py-2 text-xs font-bold text-rose-200 active:scale-95"
-            >
-              <Scissors className="h-3.5 w-3.5" aria-hidden="true" />
-              Delete from #{snap.selectedPieceIdx + 1}
-            </button>
-          </div>
-        )}
+        {/* Edit Starting From Any Track Section (UX-08) */}
+        <CoasterSectionEditor coasterId={snap.coasterId} />
 
         {/* Color Customizer */}
         <div className="mb-3 rounded-xl border border-slate-700/70 bg-slate-900/60 p-2.5">
@@ -1019,3 +992,108 @@ function CoasterInspectorDrawerContent() {
     </div>
   );
 }
+
+const CoasterSectionEditor = memo(function CoasterSectionEditor({
+  coasterId,
+}: {
+  coasterId: string;
+}) {
+  const { pieces, selectedIdx } = useGameStore(
+    useShallow((s) => {
+      const c = s.worldState.coasters.find((item) => item.id === coasterId);
+      return {
+        pieces: c?.pieces ?? [],
+        selectedIdx: s.worldState.selectedPieceIndex,
+      };
+    }),
+  );
+  const selectTrackPiece = useGameStore((s) => s.selectTrackPiece);
+  const editFromTrackSection = useGameStore((s) => s.editFromTrackSection);
+
+  if (pieces.length === 0) {
+    return null;
+  }
+
+  const activeIdx =
+    selectedIdx !== null && selectedIdx >= 0 && selectedIdx < pieces.length
+      ? selectedIdx
+      : pieces.length - 1;
+  const activePiece = pieces[activeIdx];
+  const spec = getTrackPieceSpec(activePiece.type);
+
+  return (
+    <div
+      data-testid="inspector-section-editor"
+      className="mb-3 rounded-xl border border-sky-500/40 bg-sky-950/30 p-2.5 text-xs"
+    >
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <div className="truncate font-bold text-sky-200">
+            Section #{activeIdx + 1} of {pieces.length}: {spec.label}
+          </div>
+          <div className="text-[11px] text-slate-400">
+            Height {activePiece.entry.z} wz ·{' '}
+            {activePiece.chainLift ? 'Chain Lift' : 'Unpowered'}
+          </div>
+        </div>
+        <div className="flex shrink-0 items-center gap-1">
+          <button
+            type="button"
+            aria-label="Previous track section"
+            disabled={activeIdx <= 0}
+            onClick={() => selectTrackPiece(coasterId, activeIdx - 1)}
+            className="hit-target flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-800 text-slate-200 active:scale-95 disabled:opacity-35"
+          >
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next track section"
+            disabled={activeIdx >= pieces.length - 1}
+            onClick={() => selectTrackPiece(coasterId, activeIdx + 1)}
+            className="hit-target flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-800 text-slate-200 active:scale-95 disabled:opacity-35"
+          >
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      {/* Scrollable Section Strip */}
+      <div
+        data-testid="inspector-section-strip"
+        className="no-scrollbar mb-2 flex items-center gap-1 overflow-x-auto pb-0.5"
+      >
+        {pieces.map((p, idx) => {
+          const isCurrent = idx === activeIdx;
+          return (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => selectTrackPiece(coasterId, idx)}
+              aria-label={`Select section ${idx + 1}: ${getTrackPieceSpec(p.type).label}`}
+              className={`flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-lg border text-[9px] font-bold active:scale-95 ${
+                isCurrent
+                  ? 'border-sky-400 bg-sky-500/30 text-white'
+                  : 'border-slate-700 bg-slate-900/80 text-slate-300'
+              }`}
+            >
+              <TrackPieceIcon type={p.type} className="h-5 w-5" />
+              <span className="leading-none">#{idx + 1}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <button
+        type="button"
+        data-testid="inspector-edit-from-section-btn"
+        onClick={() => editFromTrackSection(coasterId, activeIdx)}
+        className="hit-target flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-sky-400/70 bg-sky-600/30 px-3 text-xs font-extrabold text-sky-100 active:scale-95"
+      >
+        <Scissors className="h-4 w-4" aria-hidden="true" />
+        Edit Track Starting From #{activeIdx + 1}
+      </button>
+    </div>
+  );
+});
+
