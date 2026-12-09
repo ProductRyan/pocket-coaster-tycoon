@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coaster — The Making Of</title>
+<style>
+:root{--bg:#0d1b2a;--p:#12263a;--p2:#1b3550;--amb:#fbbf24;--teal:#2dd4bf;--vio:#a78bfa;--sky:#38bdf8;--red:#f87171;--tx:#e6eef7;--mu:#8fa6bd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 ui-rounded,system-ui,sans-serif;
+background-image:linear-gradient(30deg,#ffffff06 1px,transparent 1px),linear-gradient(150deg,#ffffff06 1px,transparent 1px);background-size:48px 28px}
+main{max-width:980px;margin:auto;padding:24px 16px 80px}
+header{text-align:center;padding:48px 0 16px}
+h1{font-size:clamp(44px,10vw,88px);margin:0;letter-spacing:4px;color:var(--amb);text-shadow:0 4px 0 #b45309,0 0 40px #fbbf2455;text-transform:uppercase}
+.sub{color:var(--teal);letter-spacing:3px;text-transform:uppercase;font-size:13px}
+h2{color:var(--amb);text-transform:uppercase;letter-spacing:2px;font-size:20px;margin:56px 0 14px;display:flex;gap:10px;align-items:center}
+h2:before{content:"";width:28px;height:6px;background:var(--amb);border-radius:3px}
+.card{background:var(--p);border:1px solid #ffffff14;border-radius:14px;padding:18px;box-shadow:0 6px 0 #081320}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.stat b{display:block;font-size:40px;color:var(--amb);line-height:1}.stat span{color:var(--mu);font-size:13px}
+.ticket{background:#fff8e1;color:#3b2a05;border-radius:10px;padding:20px 22px;font-family:ui-monospace,monospace;position:relative;border:3px dashed #b45309;transform:rotate(-.6deg)}
+.ticket small{display:block;color:#b45309;letter-spacing:2px;margin-bottom:6px}
+.meter{height:12px;background:#081320;border-radius:6px;overflow:hidden;margin:4px 0 12px}.meter i{display:block;height:100%}
+.split{display:flex;height:46px;border-radius:10px;overflow:hidden;font-weight:700;margin:12px 0}
+.split div{display:flex;align-items:center;justify-content:center;font-size:14px}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;margin:2px;background:#ffffff12;border:1px solid #ffffff22}
+.org{display:flex;flex-direction:column;align-items:center;gap:6px}
+.node{border-radius:10px;padding:8px 14px;text-align:center;border:2px solid;background:var(--p2);font-size:14px;max-width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ln{width:3px;height:16px;background:var(--mu)}
+.tl{border-left:4px solid var(--amb);margin-left:10px;padding-left:20px}
+.tl div{margin-bottom:16px;position:relative}.tl div:before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
+.tl b{color:var(--teal)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 8px;border-bottom:1px solid #ffffff14;text-align:left}th{color:var(--amb)}
+a{color:var(--sky)}.btn{display:inline-block;background:var(--amb);color:#3b2a05;padding:12px 22px;border-radius:10px;font-weight:800;text-decoration:none;box-shadow:0 4px 0 #b45309}
+svg.track{width:100%;height:90px;margin:10px 0}
+.note{color:var(--mu);font-size:13px}
+</style></head><body><main>
+<header><div class="sub">The Making Of</div><h1>Coaster</h1>
+<svg class="track" viewBox="0 0 600 90"><path d="M0 70 L90 70 L170 20 L215 78 C240 95 260 95 275 70 C290 10 340 10 355 70 L420 70 Q470 70 500 40 L600 40" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/><path d="M0 78 L90 78 L170 28 M215 86 L230 86" stroke="#7c5a10" stroke-width="2" fill="none"/><circle r="7" fill="#f87171"><animateMotion dur="7s" repeatCount="indefinite" path="M0 70 L90 70 L170 20 L215 78 C240 95 260 95 275 70 C290 10 340 10 355 70 L420 70 Q470 70 500 40 L600 40"/></circle></svg>
+<p>One prompt before bed. A team of AI agents. A playable RollerCoaster-Tycoon-style game on an iPhone.</p>
+<a class="btn" href="./">▶ Play the game</a></header>
+
+<h2>1 · The initial prompt</h2>
+<div class="ticket"><small>ADMIT ONE · 30 NOV 11:30 PM</small>
+/goal i love roller coaster tycoon and i want to just build coasters and simulate their physics and business properties using rct rules in a mobile-focused game / use /teamwork to build it while i sleep. / optimize for my iphone / ask 3 questions before you start</div>
+<p class="note">Four moves in one prompt: a clear passion (RCT), a hard constraint (iPhone), an autonomy mode (<code>/goal</code> + <code>/teamwork</code>), and a cheap alignment step (3 questions). The answers — iPhone PWA with isometric 2.5D; 5 classic coaster types with G-forces and E/I/N ratings; sandbox + challenges with economy — were all "recommended defaults".</p>
+
+<h2>2 · By the numbers</h2>
+<div class="grid">
+<div class="card stat"><b>1</b><span>initial prompt</span></div>
+<div class="card stat"><b>3</b><span>clarifying answers</span></div>
+<div class="card stat"><b>~11</b><span>material follow-up prompts (policy, features, UX fixes, deploy)</span></div>
+<div class="card stat"><b>~25</b><span>pure "continue" nudges (quota stops &amp; restarts)</span></div>
+<div class="card stat"><b>155</b><span>agent work folders on disk (measured)</span></div>
+<div class="card stat"><b>~10</b><span>peak simultaneous agents (estimate)</span></div>
+<div class="card stat"><b>279</b><span>automated tests (163 unit + 116 iPhone E2E)</span></div>
+<div class="card stat"><b>~45k</b><span>lines of TypeScript in first commit</span></div>
+</div>
+
+<h2>3 · The agent team</h2>
+<div class="card org">
+<div class="node" style="border-color:var(--amb)"><b>You</b> · vision, taste, product calls</div><div class="ln"></div>
+<div class="node" style="border-color:var(--vio)"><b>Sentinel</b> ×12 · relays, never codes, runs the final audit</div><div class="ln"></div>
+<div class="node" style="border-color:var(--sky)"><b>Project Orchestrator</b> ×13 · plans, dispatches, hands off to successor</div><div class="ln"></div>
+<div class="node" style="border-color:var(--teal)"><b>Sub-Orchestrators</b> ×~15 · one per milestone M1–M6 + E2E</div><div class="ln"></div>
+<div class="row">
+<div class="node" style="border-color:#4ade80">Explorers &amp; spec miners ×~6<br><small>OpenRCT2 physics, economy, iOS</small></div>
+<div class="node" style="border-color:#4ade80">Implementation workers ×~25<br><small>engine, renderer, UI, store</small></div>
+<div class="node" style="border-color:#4ade80">Independent E2E writers ×4<br><small>opaque-box, from a contract</small></div></div><div class="ln"></div>
+<div class="node" style="border-color:var(--red)"><b>5-agent verification wave per gate</b><br>2 reviewers · 2 adversarial challengers · 1 forensic auditor</div>
+</div>
+<p class="note">Folder breakdown (measured): ~104 milestone-level worker/verifier folders, 13 orchestrators, 12 sentinels, 15 sub-orchestrators, 4 spec-miner, plus explorers/inspectors.</p>
+
+<h2>4 · Models</h2>
+<div class="card">
+<table><tr><th>Role</th><th>Tier</th></tr>
+<tr><td>Planning &amp; orchestration</td><td><span class="tag" style="color:var(--vio)">"neon" = pro</span></td></tr>
+<tr><td>Building, tests, verification</td><td><span class="tag" style="color:var(--teal)">"hydrogen" = flash</span></td></tr>
+<tr><td>Stretches on your chat model</td><td><span class="tag" style="color:var(--amb)">inherit (Gemini / Claude Sonnet)</span></td></tr>
+<tr><td>Post-M6 features &amp; deploys</td><td><span class="tag">main agent directly</span></td></tr></table>
+<p class="note">Honest caveat: you asked for Claude Sonnet workers when Gemini quota ran out, but the subagent launcher only exposes inherit/pro/flash/flash_lite, so Sonnet could only be used by switching the chat model. Quota walls were hit repeatedly on both providers.</p></div>
+
+<h2>5 · Who made the decisions?</h2>
+<div class="card">
+<div class="split"><div style="width:7%;background:var(--amb);color:#3b2a05">You ~7%</div><div style="width:93%;background:var(--teal);color:#06302b">Agent team ~93%</div></div>
+<p><b>Estimate, not a measurement.</b> Rubric: I counted discrete design/implementation decisions (a stack choice, a physics formula, a catalog piece, a test strategy, a UX behaviour). By count, agents made roughly 9 in 10+.</p>
+<div class="grid">
+<div><b style="color:var(--amb)">You decided</b><br>Genre &amp; platform · iPhone-first · 3 scope answers · model/cost policy · icons instead of labels · delete only current section · only legal next pieces (then: show all legal) · AI coaster designer · PWA frame lock · rename to “Coaster” · ship to GitHub Pages</div>
+<div><b style="color:var(--teal)">Agents decided</b><br>Architecture &amp; stack · OpenRCT2-faithful physics &amp; ratings · 56-piece track catalog · economy &amp; ride-age · 6 challenges · 5 blueprints · renderer · 4-tier test plan · all verification gates · hundreds of bug fixes</div></div>
+<p class="note">Your ~7% was small in count but high leverage: every one set direction, and the screenshots you sent were the most efficient feedback in the project. Note the later features (AI designer, PWA fixes) were built by the main agent directly with you in the loop, so those had a higher human share.</p></div>
+
+<h2>6 · Harness features used</h2>
+<div class="card">
+<span class="tag">/goal — autonomous run with completion audit</span><span class="tag">/teamwork — hierarchical multi-agent</span><span class="tag">ask_question — pre-flight clarifications</span><span class="tag">define / invoke subagents with model tiers</span><span class="tag">send_message relays</span><span class="tag">parallel milestone tracks</span><span class="tag">file-based durable state (BRIEFING / DISPATCH / progress / handoff)</span><span class="tag">self-succession at spawn limits</span><span class="tag">cron-style progress &amp; liveness monitors</span><span class="tag">adversarial + forensic verification waves</span><span class="tag">background tasks &amp; async notifications</span><span class="tag">Playwright iPhone emulation (WebKit)</span><span class="tag">screenshot understanding</span><span class="tag">GitHub repo creation + gh CLI + Pages deploy</span><span class="tag">URL / HTML artifacts</span></div>
+
+<h2>7 · Ideas the team came up with</h2>
+<div class="grid">
+<div class="card"><b>Source-verified physics</b><br>Specs mined from OpenRCT2 code: G-forces, E/I/N rating bands, stall &amp; crash rules.</div>
+<div class="card"><b>Opaque-box E2E track</b><br>A second team wrote tests in parallel from a <code>data-testid</code> contract, never seeing the implementation.</div>
+<div class="card"><b>5-agent gates</b><br>Reviewers, adversarial challengers and a forensic auditor found 17+ real bugs (block-brake deadlock, <code>__proto__</code> crash, IndexedDB race).</div>
+<div class="card"><b>Survives its own crashes</b><br>Everything lives in files, so ~10 environment restarts and many quota stops were recovered by fresh agents reading handoffs.</div>
+<div class="card"><b>Integer-cent economy</b><br>Ride-age decay table, guest intensity matching, “Classic Revival”.</div>
+<div class="card"><b>2:1 isometric engine</b><br>4 rotations, painter's sort, offscreen terrain cache — smooth on iPhone.</div>
+<div class="card"><b>Safari hardening</b><br>Audio unlock on touchend, pointer capture, safe-area lock, no vibrate API.</div>
+<div class="card"><b>With you: AI designer</b><br>Describe a coaster, a local parser + A* closure solver builds it; edit from any section. 56 custom SVG piece icons; legal-only palette.</div>
+</div>
+
+<h2>8 · Timeline</h2>
+<div class="tl">
+<div><b>Night 1</b> — 3 questions, specs mined, PROJECT.md maps 69 features to 6 milestones, E2E track starts in parallel.</div>
+<div><b>M1–M4</b> — scaffold, physics (70 tests), renderer, economy; each gated by a verification wave.</div>
+<div><b>Quota storms</b> — Gemini and Claude limits plus restarts stop the team ~12 times; sentinels re-spawn, work resumes from disk.</div>
+<div><b>M5–M6</b> — iPhone UI; E2E climbs to 116/116 across 4 iPhone profiles.</div>
+<div><b>Deploy</b> — live on GitHub Pages.</div>
+<div><b>Your feedback loop</b> — icons, delete, legal pieces, AI designer, PWA frame, rename.</div>
+</div>
+
+<h2>9 · The result</h2>
+<div class="card">
+<p>A installable iPhone PWA: 5 coaster types, 56 track pieces, 6 challenges, 5 starter blueprints, physics &amp; E/I/N ratings, economy, sound, offline play, and an AI coaster designer.</p>
+<p><a class="btn" href="./">▶ Play Coaster</a> &nbsp; <a href="https://github.com/ProductRyan/pocket-coaster-tycoon">Source on GitHub</a></p>
+<h3 style="color:var(--amb)">Lessons for PMs</h3>
+<ul><li><b>Ask for questions up front</b> — 3 cheap answers prevented rework.</li>
+<li><b>Specify verification, not just features</b> — independent tests and adversarial review caught what builders missed.</li>
+<li><b>Durable state beats long context</b> — files made the team restartable.</li>
+<li><b>Your best inputs were taste calls and screenshots</b>, not instructions.</li>
+<li><b>Cost policy matters</b> — expensive models plan, cheap ones build.</li></ul>
+<p class="note">Limits: the formal Victory Audit and Tier-5 E2E were never completed because of quota stops; peak concurrency, prompt counts and the decision split are estimates.</p></div>
+</main></body></html>
