@@ -8,6 +8,7 @@ import { CoasterInspectorDrawer } from '@ui/CoasterInspectorDrawer';
 import { CoasterPickerModal } from '@ui/CoasterPickerModal';
 import { FinanceModal } from '@ui/FinanceModal';
 import { OnboardingToast } from '@ui/OnboardingToast';
+import { StartHereModal } from '@ui/StartHereModal';
 import { TopHudBar } from '@ui/TopHudBar';
 
 export default function App() {
@@ -101,6 +102,7 @@ export default function App() {
       {/* Drawers & Modals */}
       <CoasterInspectorDrawer />
       <CoasterPickerModal />
+      <StartHereModal />
       <ChallengeHubModal />
       <FinanceModal />
     </div>

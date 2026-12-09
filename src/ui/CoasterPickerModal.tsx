@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Layers, Sparkles, Wand2, X } from 'lucide-react';
+import { useEffect } from 'react';
+import { Layers, Sparkles, X } from 'lucide-react';
 import {
   COASTER_TYPE_LIST,
   isPieceAllowedForCoaster,
@@ -10,13 +10,6 @@ import {
   getAllBlueprintsForProfile,
   useGameStore,
 } from '@store/useGameStore';
-
-const AI_PROMPT_PRESETS = [
-  'Tall wooden coaster with airtime hills',
-  'Double loop steel coaster with block brakes',
-  'Inverted coaster with corkscrew and helix',
-  'Giant hyper giga coaster with steep drops',
-] as const;
 
 export function CoasterPickerModal() {
   const coasterPickerOpen = useGameStore((s) => s.coasterPickerOpen);
@@ -35,10 +28,6 @@ function CoasterPickerModalContent() {
   const createCoaster = useGameStore((s) => s.createCoaster);
   const selectCoaster = useGameStore((s) => s.selectCoaster);
   const loadBlueprint = useGameStore((s) => s.loadBlueprint);
-  const generateAiCoaster = useGameStore((s) => s.generateAiCoaster);
-
-  const [aiPrompt, setAiPrompt] = useState('');
-  const [aiError, setAiError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!coasterPickerOpen) return;
@@ -87,73 +76,6 @@ function CoasterPickerModalContent() {
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
-        </div>
-
-        {/* AI Coaster Designer */}
-        <div
-          data-testid="ai-coaster-section"
-          className="mb-4 rounded-xl border border-violet-400/50 bg-gradient-to-br from-violet-950/60 to-slate-900/90 p-3"
-        >
-          <div className="mb-1.5 flex items-center justify-between">
-            <h3 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-violet-200">
-              <Wand2 className="h-3.5 w-3.5 text-violet-300" aria-hidden="true" />
-              AI Coaster Designer
-            </h3>
-            <span className="text-[10px] font-semibold text-violet-300/80">
-              Describe &amp; Edit Any Section
-            </span>
-          </div>
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <input
-              type="text"
-              data-testid="ai-coaster-prompt-input"
-              value={aiPrompt}
-              onChange={(e) => {
-                setAiPrompt(e.target.value);
-                if (aiError) setAiError(null);
-              }}
-              placeholder="e.g. Tall wooden coaster with airtime hills and helix"
-              className="h-11 flex-1 rounded-xl border border-slate-600/80 bg-slate-950/80 px-3 text-xs text-white placeholder:text-slate-400 focus:border-violet-400 focus:outline-none"
-            />
-            <button
-              type="button"
-              data-testid="ai-coaster-generate-btn"
-              disabled={parkFull}
-              onClick={() => {
-                const res = generateAiCoaster(aiPrompt);
-                if (!res.ok) {
-                  setAiError(res.reason ?? 'Could not generate coaster.');
-                } else {
-                  setAiError(null);
-                  setAiPrompt('');
-                }
-              }}
-              className="hit-target flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-violet-400 bg-violet-600 px-4 text-xs font-extrabold text-white shadow active:scale-95 disabled:opacity-40"
-            >
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
-              Generate
-            </button>
-          </div>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {AI_PROMPT_PRESETS.map((preset) => (
-              <button
-                key={preset}
-                type="button"
-                onClick={() => {
-                  setAiPrompt(preset);
-                  setAiError(null);
-                }}
-                className="rounded-lg border border-violet-500/40 bg-violet-950/60 px-2 py-1 text-[10px] font-semibold text-violet-200 active:scale-95"
-              >
-                {preset}
-              </button>
-            ))}
-          </div>
-          {aiError && (
-            <div className="mt-2 rounded-lg border border-rose-500/50 bg-rose-950/60 px-2.5 py-1.5 text-[11px] font-medium text-rose-200">
-              {aiError}
-            </div>
-          )}
         </div>
 
         {/* Active Park Coasters Switcher */}

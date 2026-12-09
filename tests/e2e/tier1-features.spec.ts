@@ -487,3 +487,13 @@ test.describe('Tier 1B — Isometric Canvas, 5 Coasters, Building, Physics, Econ
     }
   });
 });
+
+// The "Start here" onboarding modal (shown when no coaster exists) is covered by
+// start-here.spec.ts; hide it here so these suites keep testing the bare canvas/HUD.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    const style = document.createElement('style');
+    style.textContent = '[data-testid="start-here-modal"]{display:none!important}';
+    document.addEventListener('DOMContentLoaded', () => document.head.appendChild(style));
+  });
+});

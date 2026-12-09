@@ -1,5 +1,4 @@
 import { create } from 'zustand';
-import { generateAiCoaster as buildAiCoasterBlueprint } from '@engine/aiCoasterGenerator';
 import {
   exportBlueprintJson,
   importBlueprintJson,
@@ -324,9 +323,8 @@ export interface GameStoreState {
   startChallenge: (challengeId: string) => ActionResult;
   keepPlayingAfterWin: () => void;
 
-  // Blueprints & AI Coaster Designer
+  // Blueprints & track editing
   loadBlueprint: (blueprint: SavedBlueprintV1) => ActionResult;
-  generateAiCoaster: (prompt: string) => ActionResult & { summary?: string; coasterId?: string };
   selectTrackPiece: (coasterId: string, pieceIndex: number | null) => void;
   editFromTrackSection: (coasterId: string, pieceIndex: number) => ActionResult;
   exportSelectedBlueprintJson: () => { ok: true; json: string } | { ok: false; error: string };
@@ -1442,39 +1440,6 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       });
       get().centerCameraOnSelected();
       return { ok: true };
-    },
-
-    generateAiCoaster: (prompt) => {
-      const snap = world.getRenderSnapshot();
-      const existingPieces = snap.coasters.flatMap((c) => c.pieces);
-      const generated = buildAiCoasterBlueprint(prompt, snap.terrain, existingPieces);
-      if (!generated) {
-        triggerHaptic('error');
-        return {
-          ok: false,
-          reason: 'Could not fit that coaster layout in the available park space. Try a more compact design or clear a spot.',
-        };
-      }
-      const res = world.loadBlueprint(generated.blueprint, generated.origin);
-      if (!res.ok) {
-        triggerHaptic('error');
-        return { ok: false, reason: res.reason };
-      }
-      playBuild();
-      triggerHaptic('build');
-      persistCurrentPark(false, true);
-      syncSnapshot({
-        coasterPickerOpen: false,
-        inspectorOpen: true,
-        autoCompleteConfirmPending: false,
-        autoCompleteError: null,
-      });
-      get().centerCameraOnSelected();
-      return {
-        ok: true,
-        summary: generated.summary,
-        coasterId: res.coaster.id,
-      };
     },
 
     selectTrackPiece: (coasterId, pieceIndex) => {
