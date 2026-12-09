@@ -51,8 +51,16 @@ svg.track{width:100%;height:90px;margin:10px 0}
 <div class="card stat"><b>155</b><span>agent work folders on disk (measured)</span></div>
 <div class="card stat"><b>~10</b><span>peak simultaneous agents (estimate)</span></div>
 <div class="card stat"><b>279</b><span>automated tests (163 unit + 116 iPhone E2E)</span></div>
-<div class="card stat"><b>~45k</b><span>lines of TypeScript in first commit</span></div>
+<div class="card stat"><b>~40k</b><span>total lines — see breakdown below</span></div>
 </div>
+<div class="card" style="margin-top:14px"><b style="color:var(--amb)">Lines of code, by type (measured now)</b>
+<table><tr><th>Type</th><th>Lines</th><th></th></tr>
+<tr><td>Application code (TS/TSX)</td><td>~27,300</td><td>engine 13.6k · renderer 6.3k · UI 4.0k · store 2.6k · audio 0.7k · entry 0.3k</td></tr>
+<tr><td>Unit tests (Vitest, 12 files)</td><td>~8,300</td><td>163 tests</td></tr>
+<tr><td>End-to-end tests (Playwright)</td><td>~3,700</td><td>116 tests × 4 iPhone profiles</td></tr>
+<tr><td>Docs &amp; specs (Markdown)</td><td>~400</td><td>PROJECT.md (69 features), TEST_INFRA, TEST_READY</td></tr>
+<tr><td>Styles + config</td><td>~350</td><td>CSS, Vite, Playwright, tsconfig, package.json</td></tr></table>
+<p class="note">Total ≈ 40k lines, and ~30% of it is tests. That ratio is the point: the agents wrote almost as much verification as product.</p></div>
 
 <h2>3 · The agent team</h2>
 <div class="grid" style="margin-bottom:14px">
@@ -121,11 +129,20 @@ svg.track{width:100%;height:90px;margin:10px 0}
 <div class="card">
 <p>A installable iPhone PWA: 5 coaster types, 56 track pieces, 6 challenges, 5 starter blueprints, physics &amp; E/I/N ratings, economy, sound, offline play, and an AI coaster designer.</p>
 <p><a class="btn" href="./">▶ Play Coaster</a> &nbsp; <a href="https://github.com/ProductRyan/pocket-coaster-tycoon">Source on GitHub</a></p>
-<h3 style="color:var(--amb)">Lessons for PMs</h3>
-<ul><li><b>Ask for questions up front</b> — 3 cheap answers prevented rework.</li>
-<li><b>Specify verification, not just features</b> — independent tests and adversarial review caught what builders missed.</li>
-<li><b>Durable state beats long context</b> — files made the team restartable.</li>
-<li><b>Your best inputs were taste calls and screenshots</b>, not instructions.</li>
-<li><b>Cost policy matters</b> — expensive models plan, cheap ones build.</li></ul>
+<h3 style="color:var(--amb)">Lessons for PMs: ask the team to evaluate, not just build</h3>
+<p>The biggest shift: a prototype that “compiles and looks right” proves nothing. This team shipped because evaluation was designed in from the start. Put these in your prompt:</p>
+<ol>
+<li><b>Define “done” as evidence, not output.</b> Ask for a measurable acceptance list (here: 69 features, each mapped to a milestone and test). Say: “Nothing is complete until a test or a check proves it.”</li>
+<li><b>Separate the builders from the judges.</b> Instruct: “The agent that writes a feature may not be the one that approves it.” Use independent reviewers who never saw the implementation.</li>
+<li><b>Write the tests from the spec, in parallel.</b> Have a second track write opaque-box end-to-end tests from a contract (IDs, behaviours) while builders code. It catches what the builder's own tests would miss.</li>
+<li><b>Hire adversaries.</b> Ask for challengers whose job is to break it: edge cases, bad input, race conditions, odd devices. In this build they found real crashes the builders missed.</li>
+<li><b>Verify on the real target.</b> Name the device and conditions (“iPhone Safari, portrait and landscape, installed as a PWA”) and require emulated runs there. Several of your later bug reports were exactly the gaps emulation couldn't see.</li>
+<li><b>Anchor to a source of truth.</b> “Use RCT rules” became “mine the OpenRCT2 source for formulas” — evaluation against a reference, not opinion.</li>
+<li><b>Gate in waves until unanimous.</b> Require reviewers to approve at each milestone; any rejection triggers fix-and-recheck. Don't let work advance on a majority.</li>
+<li><b>Evaluate the experience, not just the code.</b> Add a human-style pass: “Play it for ten minutes. What confuses a first-time user?” Ask for screenshots and a usability critique. The icons-vs-truncated-text issue was one only your eyes caught, so budget for it earlier.</li>
+<li><b>Keep an audit trail.</b> Require written handoffs, test counts and a pass/fail report per gate so you can see what was and wasn't checked.</li>
+<li><b>Reserve budget for the final audit.</b> Ask the team to plan its quota so the last independent audit always runs. Here it didn't, and that is the one known hole.</li>
+<li><b>Cost policy:</b> expensive model plans and judges, cheap models build.</li></ol>
+<div class="card" style="background:#0f2236"><b style="color:var(--teal)">Copy-paste prompt add-on</b><br><code style="font-size:13px;color:var(--tx)">Before building, write acceptance criteria and a test plan. Use separate agents to build, to write independent tests from the spec, and to adversarially review each milestone. Test on [target device/conditions]. Do not mark a milestone complete without passing tests and unanimous reviewer approval. Finish with a written audit of what was verified and what wasn't. Reserve enough budget to run that final audit.</code></div>
 <p class="note">Limits: the formal Victory Audit and Tier-5 E2E never ran (see the callout above); peak concurrency, prompt counts and the decision split are estimates.</p></div>
 </main></body></html>
