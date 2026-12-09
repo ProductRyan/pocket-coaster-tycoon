@@ -78,7 +78,7 @@ export default function App() {
   return (
     <div
       data-testid="app-shell"
-      className="fixed inset-0 h-[100dvh] w-full overflow-hidden bg-[#12263a] text-slate-100"
+      className="fixed inset-0 h-full w-full overflow-hidden bg-[#12263a] text-slate-100"
     >
       {/* Full-Bleed Isometric 2.5D Canvas */}
       <canvas

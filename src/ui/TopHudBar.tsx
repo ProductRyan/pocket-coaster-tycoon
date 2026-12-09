@@ -1,4 +1,7 @@
+import { useState } from 'react';
 import {
+  ChevronDown,
+  ChevronUp,
   FastForward,
   Landmark,
   Pause,
@@ -56,6 +59,7 @@ export function TopHudBar() {
   const keepPlayingAfterWin = useGameStore((s) => s.keepPlayingAfterWin);
   const startChallenge = useGameStore((s) => s.startChallenge);
   const startSandbox = useGameStore((s) => s.startSandbox);
+  const [challengeExpanded, setChallengeExpanded] = useState(false);
 
   const cashDisplay = infiniteMoney ? '∞' : formatCurrency(cashCents, true);
 
@@ -210,12 +214,12 @@ export function TopHudBar() {
         </div>
       </header>
 
-      {/* Active Challenge Progress Banner (Challenge mode only) */}
+      {/* Active Challenge Progress Banner (compact 1-row pill by default, tap to expand) */}
       {mode === 'challenge' && challengeStatus && challengeDef && (
         <div className="pointer-events-none flex w-full justify-center px-2 pt-1">
           <div
             data-testid="challenge-status-banner"
-            className={`pointer-events-auto flex max-w-full flex-wrap items-center justify-between gap-2 rounded-xl border px-2.5 py-1 text-[11px] shadow-md short-landscape:gap-1 short-landscape:px-1.5 short-landscape:py-0.5 ${
+            className={`pointer-events-auto flex max-w-full flex-col gap-1 rounded-xl border px-2.5 py-1 text-[11px] shadow-md short-landscape:px-1.5 short-landscape:py-0.5 ${
               challengeStatus.state === 'won'
                 ? 'border-emerald-400/70 bg-emerald-950/95 text-emerald-100'
                 : challengeStatus.state === 'failed'
@@ -223,49 +227,68 @@ export function TopHudBar() {
                   : 'border-amber-500/50 bg-slate-900/95 text-slate-100'
             }`}
           >
-            <div className="flex min-w-0 items-center gap-1.5">
-              <Trophy className="h-3.5 w-3.5 shrink-0 text-amber-300" aria-hidden="true" />
-              <span
-                className={`truncate font-bold text-amber-200 ${
-                  challengeStatus.state === 'won' || challengeStatus.state === 'failed'
-                    ? 'short-landscape:hidden'
-                    : ''
-                }`}
+            <div className="flex min-w-0 items-center justify-between gap-1.5">
+              <button
+                type="button"
+                aria-expanded={challengeExpanded}
+                aria-label={challengeExpanded ? 'Collapse challenge goals' : 'Expand challenge goals'}
+                onClick={() => setChallengeExpanded((v) => !v)}
+                className="flex min-w-0 flex-1 items-center gap-1.5 text-left"
               >
-                {challengeDef.title}
-              </span>
-              <span className="shrink-0 rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-sky-200">
-                {challengeStatus.state === 'won'
-                  ? `Goal Complete (${challengeStatus.achievedMedal.toUpperCase()})`
-                  : challengeStatus.state === 'failed'
-                    ? 'Challenge Over'
-                    : `${targetMedalLabel}: ${metCount}/${activeTierGoals.length} · ${challengeStatus.monthsRemaining}m left`}
-              </span>
-              {challengeStatus.state === 'active' &&
-                challengeStatus.sustainedHoldSec > 0 && (
-                  <span className="shrink-0 text-[10px] font-semibold text-emerald-300">
-                    Hold {Math.floor(challengeStatus.sustainedHoldSec)}/
-                    {challengeStatus.sustainedRequiredSec}s
+                <Trophy className="h-3.5 w-3.5 shrink-0 text-amber-300" aria-hidden="true" />
+                <span
+                  className={`truncate font-bold text-amber-200 ${
+                    challengeStatus.state === 'won' || challengeStatus.state === 'failed'
+                      ? 'short-landscape:hidden'
+                      : ''
+                  }`}
+                >
+                  {challengeDef.title}
+                </span>
+                <span className="shrink-0 rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-sky-200">
+                  {challengeStatus.state === 'won'
+                    ? `Goal Complete (${challengeStatus.achievedMedal.toUpperCase()})`
+                    : challengeStatus.state === 'failed'
+                      ? 'Challenge Over'
+                      : `${targetMedalLabel}: ${metCount}/${activeTierGoals.length} · ${challengeStatus.monthsRemaining}m`}
+                </span>
+                {challengeStatus.state === 'active' &&
+                  challengeStatus.sustainedHoldSec > 0 && (
+                    <span className="shrink-0 text-[10px] font-semibold text-emerald-300">
+                      {Math.floor(challengeStatus.sustainedHoldSec)}/
+                      {challengeStatus.sustainedRequiredSec}s
+                    </span>
+                  )}
+                {challengeStatus.state === 'active' && activeTierGoals.length > 0 && (
+                  <span className="ml-auto shrink-0 text-slate-400">
+                    {challengeExpanded ? (
+                      <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
                   </span>
                 )}
+              </button>
             </div>
 
-            {challengeStatus.state === 'active' && activeTierGoals.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-300 short-landscape:hidden">
-                {activeTierGoals.slice(0, 3).map((g) => (
-                  <span
-                    key={g.key}
-                    className={`rounded px-1 py-0.5 ${
-                      g.met
-                        ? 'bg-emerald-900/70 text-emerald-200'
-                        : 'bg-slate-800/80 text-slate-300'
-                    }`}
-                  >
-                    {g.label}: {g.currentDisplay}/{g.targetDisplay}
-                  </span>
-                ))}
-              </div>
-            )}
+            {challengeExpanded &&
+              challengeStatus.state === 'active' &&
+              activeTierGoals.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1 border-t border-slate-700/60 pt-1 text-[10px] text-slate-300">
+                  {activeTierGoals.map((g) => (
+                    <span
+                      key={g.key}
+                      className={`rounded px-1.5 py-0.5 ${
+                        g.met
+                          ? 'bg-emerald-900/70 text-emerald-200'
+                          : 'bg-slate-800/80 text-slate-300'
+                      }`}
+                    >
+                      {g.label}: {g.currentDisplay}/{g.targetDisplay}
+                    </span>
+                  ))}
+                </div>
+              )}
 
             {challengeStatus.state === 'won' && (
               <div className="flex shrink-0 items-center gap-1.5">
