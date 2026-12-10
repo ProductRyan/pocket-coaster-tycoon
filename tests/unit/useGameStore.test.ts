@@ -679,8 +679,8 @@ describe('useGameStore', () => {
     useGameStore.getState().attachCanvasController(mockController);
     try {
       expect(useGameStore.getState().createCoaster('corkscrew').ok).toBe(true);
-      // createCoaster centers on default origin (12.5, 16.5, 2)
-      expect(centerOn).toHaveBeenCalledWith(12.5, 16.5, 2);
+      // createCoaster centers on default origin (20.5, 24.5, 2)
+      expect(centerOn).toHaveBeenCalledWith(20.5, 24.5, 2);
 
       // Simulate building out to park edge and panning camera far away
       useGameStore.getState().setBuildOrigin(29, 14, 2, 0);
@@ -690,10 +690,10 @@ describe('useGameStore', () => {
 
       centerOn.mockClear();
       useGameStore.getState().demolishCoaster();
-      // Demolishing last coaster recenters camera to park center (16, 16, 0)
-      expect(centerOn).toHaveBeenCalledWith(16, 16, 0);
-      expect(useGameStore.getState().cameraState.x).toBe(16);
-      expect(useGameStore.getState().cameraState.y).toBe(16);
+      // Demolishing last coaster recenters camera to park center (24, 24, 0)
+      expect(centerOn).toHaveBeenCalledWith(24, 24, 0);
+      expect(useGameStore.getState().cameraState.x).toBe(24);
+      expect(useGameStore.getState().cameraState.y).toBe(24);
     } finally {
       useGameStore.getState().attachCanvasController(null);
     }
