@@ -14,7 +14,7 @@ import {
 // CAMERA CONSTANTS
 // ============================================================================
 
-export const MIN_ZOOM = 0.45;
+export const MIN_ZOOM = 0.1;
 export const MAX_ZOOM = 2.75;
 export const DEFAULT_ZOOM = 1.0;
 export const ZOOM_STEP_FACTOR = 1.25;

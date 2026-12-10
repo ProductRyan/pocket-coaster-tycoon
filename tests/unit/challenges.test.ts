@@ -154,14 +154,14 @@ describe('challenges.ts', () => {
     ]);
 
     const ch1 = getChallengeDef('ch1_timber_creek')!;
-    expect(ch1.mapSize).toBe(24);
+    expect(ch1.mapSize).toBe(36);
     expect(ch1.startingCashCents).toBe(700_000);
     expect(ch1.initialLoanCents).toBe(200_000);
     expect(ch1.maxLoanCents).toBe(1_000_000);
     expect(ch1.timeLimitMonths).toBe(16);
 
     const ch3 = CHALLENGE_MAP['ch3_tight_corkscrew'];
-    expect(ch3.mapSize).toBe(18);
+    expect(ch3.mapSize).toBe(27);
     expect(ch3.startingCashCents).toBe(450_000);
     expect(ch3.initialLoanCents).toBe(600_000);
 
