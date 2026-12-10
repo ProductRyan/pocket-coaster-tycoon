@@ -91,7 +91,7 @@ import {
 // ============================================================================
 
 export function createParkTerrain(
-  mapSize = 32,
+  mapSize = 48,
   preset: 'flat' | 'gentle_valley' = 'flat',
 ): ParkTerrain {
   const safeSize = Math.max(12, Math.min(64, Math.floor(mapSize)));
@@ -218,7 +218,7 @@ export class GameWorld {
   private monthLoanInterestCents: MoneyCents = 0;
 
   constructor(options?: SandboxOptions) {
-    this.terrain = createParkTerrain(32, 'flat');
+    this.terrain = createParkTerrain(48, 'flat');
     this.finance = this.createInitialFinance(true, 5_000_000, 0, 5_000_000, 10);
     this.startSandbox(options);
   }
@@ -355,7 +355,7 @@ export class GameWorld {
     this.keepPlayingAfterWinFlag = false;
     this.allowedCoasterTypes = ALL_COASTER_IDS;
     this.maxCoastersAllowed = 6;
-    this.terrain = createParkTerrain(32, 'flat');
+    this.terrain = createParkTerrain(48, 'flat');
     this.coasters = [];
     this.selectedCoasterId = null;
     this.selectedPieceIndex = null;
