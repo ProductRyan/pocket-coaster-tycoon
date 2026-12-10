@@ -3,6 +3,7 @@ import {
   exportBlueprintJson,
   importBlueprintJson,
   STARTER_BLUEPRINTS,
+  serializeCoasterToBlueprint,
 } from '@engine/blueprints';
 import { getChallengeDef } from '@engine/challenges';
 import {
@@ -27,6 +28,7 @@ import type {
   PersistedProfileV1,
   RideStatus,
   SavedBlueprintV1,
+  TrackCursor,
   SimSpeed,
   TrackPieceCategory,
   TrackPieceType,
@@ -238,6 +240,12 @@ export interface GameStoreState {
   autoCompleteConfirmPending: boolean;
   autoCompleteError: string | null;
   onboardingDismissed: boolean;
+  lastDemolishedCoaster: {
+    name: string;
+    blueprint: SavedBlueprintV1;
+    origin: TrackCursor;
+    refundedCents: MoneyCents;
+  } | null;
   muted: boolean;
   cameraState: CameraState;
 
@@ -291,6 +299,8 @@ export interface GameStoreState {
   undoLastPiece: () => { ok: boolean; refundedCents: MoneyCents };
   demolishBackToPiece: (pieceIndex: number) => { ok: boolean; refundedCents: MoneyCents };
   demolishCoaster: (coasterId?: string) => { ok: boolean; refundedCents: MoneyCents };
+  undoDemolishCoaster: () => ActionResult;
+  dismissUndoDemolish: () => void;
   handleAutoCompleteTap: () => ActionResult;
   cancelAutoCompletePreview: () => void;
 
@@ -445,6 +455,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     autoCompleteConfirmPending: false,
     autoCompleteError: null,
     onboardingDismissed: false,
+    lastDemolishedCoaster: null,
     muted: getAudioMuted(),
     cameraState: { ...DEFAULT_CAMERA_STATE },
 
@@ -569,6 +580,7 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         autoCompleteConfirmPending: false,
         autoCompleteError: null,
         onboardingDismissed: false,
+    lastDemolishedCoaster: null,
         muted: getAudioMuted(),
         cameraState: {
           ...DEFAULT_CAMERA_STATE,
@@ -1134,6 +1146,16 @@ export const useGameStore = create<GameStoreState>((set, get) => {
     },
 
     demolishCoaster: (coasterId) => {
+      const targetId = coasterId ?? world.selectedCoasterId;
+      const target = targetId ? world.coasters.find((c) => c.id === targetId) : undefined;
+      const snapshot =
+        target && target.pieces.length > 0
+          ? {
+              name: target.name,
+              blueprint: serializeCoasterToBlueprint(target),
+              origin: { ...target.pieces[0].entry },
+            }
+          : null;
       const res = world.demolishCoaster(coasterId);
       if (res.ok) {
         if (canvasController?.getCameraState().followCoasterId) {
@@ -1154,6 +1176,10 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         inspectorOpen: false,
         autoCompleteConfirmPending: false,
         autoCompleteError: null,
+        lastDemolishedCoaster:
+          res.ok && snapshot
+            ? { ...snapshot, refundedCents: res.refundedCents }
+            : get().lastDemolishedCoaster,
         cameraState: canvasController
           ? canvasController.getCameraState()
           : get().cameraState,
@@ -1259,6 +1285,32 @@ export const useGameStore = create<GameStoreState>((set, get) => {
       }
       syncSnapshot();
       return res;
+    },
+
+    undoDemolishCoaster: () => {
+      const snap = get().lastDemolishedCoaster;
+      if (!snap) {
+        return { ok: false, reason: 'Nothing to undo.' };
+      }
+      const res = world.loadBlueprint(snap.blueprint, snap.origin);
+      if (!res.ok) {
+        triggerHaptic('error');
+        return { ok: false, reason: res.reason };
+      }
+      playBuild();
+      triggerHaptic('build');
+      persistCurrentPark(false, true);
+      syncSnapshot({
+        lastDemolishedCoaster: null,
+        autoCompleteConfirmPending: false,
+        autoCompleteError: null,
+      });
+      get().centerCameraOnSelected();
+      return { ok: true };
+    },
+
+    dismissUndoDemolish: () => {
+      set({ lastDemolishedCoaster: null });
     },
 
     setCoasterColors: (coasterId, colors) => {

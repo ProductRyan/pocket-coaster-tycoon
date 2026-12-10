@@ -806,5 +806,20 @@ describe('useGameStore', () => {
     expect(idbB.open).toHaveBeenCalledTimes(1);
     expect(loadedB.settings.muted).toBe(false);
   });
-});
 
+  it('allows undoing a full coaster demolish', () => {
+    const bp = STARTER_BLUEPRINTS[0];
+    expect(useGameStore.getState().loadBlueprint(bp).ok).toBe(true);
+    const beforeCount = useGameStore.getState().worldState.coasters.length;
+    const coasterId = useGameStore.getState().worldState.selectedCoasterId!;
+    const res = useGameStore.getState().demolishCoaster(coasterId);
+    expect(res.ok).toBe(true);
+    expect(useGameStore.getState().worldState.coasters.length).toBe(beforeCount - 1);
+    expect(useGameStore.getState().lastDemolishedCoaster).not.toBeNull();
+
+    const undoRes = useGameStore.getState().undoDemolishCoaster();
+    expect(undoRes.ok).toBe(true);
+    expect(useGameStore.getState().worldState.coasters.length).toBe(beforeCount);
+    expect(useGameStore.getState().lastDemolishedCoaster).toBeNull();
+  });
+});

@@ -9,6 +9,7 @@ import { CoasterPickerModal } from '@ui/CoasterPickerModal';
 import { FinanceModal } from '@ui/FinanceModal';
 import { OnboardingToast } from '@ui/OnboardingToast';
 import { StartHereModal } from '@ui/StartHereModal';
+import { UndoDemolishToast } from '@ui/UndoDemolishToast';
 import { TopHudBar } from '@ui/TopHudBar';
 
 export default function App() {
@@ -94,6 +95,7 @@ export default function App() {
         <TopHudBar />
         <CameraControls />
         <div className="pointer-events-none flex w-full flex-col">
+          <UndoDemolishToast />
           <OnboardingToast />
           <BottomBuildDock />
         </div>
