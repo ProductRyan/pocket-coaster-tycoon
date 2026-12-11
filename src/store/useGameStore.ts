@@ -1515,10 +1515,15 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         triggerHaptic('error');
         return { ok: false, reason: res.reason ?? 'Unable to delete that track section.' };
       }
+      const cursor = world.getRenderSnapshot().buildCursor;
+      if (cursor) {
+        canvasController?.ensureWorldPointVisible(cursor.x, cursor.y, cursor.z);
+      }
       playDemolish();
       triggerHaptic('tap');
       scheduleDebouncedPersist(true);
       syncSnapshot({
+        inspectorOpen: false,
         autoCompleteConfirmPending: false,
         autoCompleteError: null,
       });

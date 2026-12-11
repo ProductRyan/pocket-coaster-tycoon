@@ -989,6 +989,7 @@ export class GameWorld {
     coaster.isCircuitClosed = false;
     coaster.ratings = null;
     coaster.trains = [];
+    this.buildState.placementOrigin = { ...removed.entry };
     this.selectedPieceIndex =
       coaster.pieces.length > 0 ? Math.min(pieceIndex, coaster.pieces.length - 1) : null;
     return { ok: true, refundedCents: refund };
