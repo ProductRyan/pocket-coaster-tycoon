@@ -37,8 +37,14 @@ const CATEGORY_TABS: readonly {
 export function BottomBuildDock() {
   const {
     hasSelectedCoaster,
+    coasterId,
     coasterType,
     coasterStatus,
+    coasterName,
+    liveSpeedMph,
+    liveVertG,
+    liveLatG,
+    liveLongG,
     isCircuitClosed,
     piecesLength,
     selectedPieceIndex,
@@ -64,8 +70,15 @@ export function BottomBuildDock() {
             ? selected.pieces[selected.pieces.length - 1].exit
             : bs.placementOrigin
           : null;
+      const liveTrain = selected ? (selected.trains[0] ?? null) : null;
       return {
         hasSelectedCoaster: Boolean(selected),
+        coasterId: selected?.id ?? null,
+        coasterName: selected?.name ?? 'Coaster',
+        liveSpeedMph: liveTrain ? Math.round(Math.abs(liveTrain.speedMs) * 2.23694) : 0,
+        liveVertG: liveTrain ? liveTrain.vertG : 1.0,
+        liveLatG: liveTrain ? liveTrain.latG : 0.0,
+        liveLongG: liveTrain ? liveTrain.longG : 0.0,
         coasterType: selected?.type ?? null,
         coasterStatus: selected?.status ?? null,
         isCircuitClosed: Boolean(selected?.isCircuitClosed),
@@ -104,6 +117,7 @@ export function BottomBuildDock() {
   const rotateBuildOrigin = useGameStore((s) => s.rotateBuildOrigin);
   const setInspectorOpen = useGameStore((s) => s.setInspectorOpen);
   const setCoasterPickerOpen = useGameStore((s) => s.setCoasterPickerOpen);
+  const setRideStatus = useGameStore((s) => s.setRideStatus);
 
   const isRideClosed = coasterStatus === 'closed';
   const canPlace = Boolean(
@@ -167,6 +181,62 @@ export function BottomBuildDock() {
     (hasSelectedCoaster && !isCircuitClosed && hasGhost && !ghostValid && ghostReason
       ? ghostReason
       : null);
+
+  if (hasSelectedCoaster && coasterStatus === 'testing') {
+    return (
+      <div
+        data-testid="testing-telemetry-hud"
+        className="pointer-events-auto mx-auto mb-[max(env(safe-area-inset-bottom),6px)] w-[calc(100%-16px)] max-w-md rounded-2xl border border-amber-400/60 bg-slate-900/95 px-3 py-2 shadow-2xl backdrop-blur"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-amber-400" />
+              <span className="truncate text-xs font-extrabold uppercase tracking-wide text-amber-300">
+                Testing · {coasterName}
+              </span>
+            </div>
+            <div className="mt-1 flex items-center gap-3 text-xs font-bold tabular-nums text-slate-100">
+              <span>
+                <span className="text-slate-400">SPD </span>
+                {liveSpeedMph} mph
+              </span>
+              <span>
+                <span className="text-slate-400">V </span>
+                {liveVertG.toFixed(2)}g
+              </span>
+              <span>
+                <span className="text-slate-400">L </span>
+                {liveLatG.toFixed(2)}g
+              </span>
+              <span>
+                <span className="text-slate-400">A </span>
+                {liveLongG.toFixed(2)}g
+              </span>
+            </div>
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              data-testid="dock-inspector-btn"
+              onClick={() => setInspectorOpen(true)}
+              className="hit-target rounded-xl border border-slate-600 bg-slate-800 px-2.5 py-2 text-xs font-bold text-slate-200 active:scale-95"
+            >
+              Stats
+            </button>
+            <button
+              type="button"
+              data-testid="testing-hud-stop-btn"
+              onClick={() => coasterId && setRideStatus(coasterId, 'closed')}
+              className="hit-target rounded-xl bg-rose-600 px-3 py-2 text-xs font-bold text-white active:scale-95"
+            >
+              Stop
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="pointer-events-none relative z-20 flex w-full flex-col">

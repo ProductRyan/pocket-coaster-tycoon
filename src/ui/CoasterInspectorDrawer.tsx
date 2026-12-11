@@ -1009,6 +1009,7 @@ const CoasterSectionEditor = memo(function CoasterSectionEditor({
   );
   const selectTrackPiece = useGameStore((s) => s.selectTrackPiece);
   const editFromTrackSection = useGameStore((s) => s.editFromTrackSection);
+  const deleteSinglePiece = useGameStore((s) => s.deleteSinglePiece);
 
   if (pieces.length === 0) {
     return null;
@@ -1084,6 +1085,16 @@ const CoasterSectionEditor = memo(function CoasterSectionEditor({
         })}
       </div>
 
+      <div className="mt-2 flex gap-2">
+        <button
+          type="button"
+          data-testid="inspector-delete-single-section-btn"
+          onClick={() => deleteSinglePiece(coasterId, activeIdx)}
+          className="hit-target flex-1 rounded-xl border border-rose-500/60 bg-rose-950/60 px-2.5 py-2 text-xs font-bold text-rose-200 active:scale-95"
+        >
+          Delete section
+        </button>
+      </div>
       <button
         type="button"
         data-testid="inspector-edit-from-section-btn"

@@ -337,6 +337,7 @@ export interface GameStoreState {
   loadBlueprint: (blueprint: SavedBlueprintV1) => ActionResult;
   selectTrackPiece: (coasterId: string, pieceIndex: number | null) => void;
   editFromTrackSection: (coasterId: string, pieceIndex: number) => ActionResult;
+  deleteSinglePiece: (coasterId: string, pieceIndex: number) => ActionResult;
   exportSelectedBlueprintJson: () => { ok: true; json: string } | { ok: false; error: string };
   importBlueprintFromJson: (rawJson: string) => BlueprintImportResult;
   deleteBlueprint: (blueprintId: string) => void;
@@ -1505,6 +1506,23 @@ export const useGameStore = create<GameStoreState>((set, get) => {
         }
       }
       syncSnapshot();
+    },
+
+    deleteSinglePiece: (coasterId, pieceIndex) => {
+      world.selectCoaster(coasterId);
+      const res = world.deleteSinglePiece(pieceIndex);
+      if (!res.ok) {
+        triggerHaptic('error');
+        return { ok: false, reason: res.reason ?? 'Unable to delete that track section.' };
+      }
+      playDemolish();
+      triggerHaptic('tap');
+      scheduleDebouncedPersist(true);
+      syncSnapshot({
+        autoCompleteConfirmPending: false,
+        autoCompleteError: null,
+      });
+      return { ok: true };
     },
 
     editFromTrackSection: (coasterId, pieceIndex) => {

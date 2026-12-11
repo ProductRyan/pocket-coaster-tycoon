@@ -961,6 +961,39 @@ export class GameWorld {
     return { ok: true, refundedCents: refund };
   }
 
+  deleteSinglePiece(pieceIndex: number): {
+    ok: boolean;
+    refundedCents: MoneyCents;
+    reason?: string;
+  } {
+    const coaster = this.selectedCoaster;
+    if (!coaster) return { ok: false, refundedCents: 0, reason: 'No coaster selected.' };
+    if (coaster.status !== 'closed') {
+      return { ok: false, refundedCents: 0, reason: 'Close the ride before deleting a section.' };
+    }
+    if (pieceIndex < 0 || pieceIndex >= coaster.pieces.length) {
+      return { ok: false, refundedCents: 0, reason: 'Invalid track section.' };
+    }
+    if (pieceIndex === coaster.pieces.length - 1) {
+      return this.undoLastPiece();
+    }
+    const [removed] = coaster.pieces.splice(pieceIndex, 1);
+    for (let i = 0; i < coaster.pieces.length; i++) {
+      coaster.pieces[i].index = i;
+    }
+    const refund = Math.round(removed.costCents * 0.7);
+    if (!this.finance.infiniteMoney) {
+      this.finance.cashCents += refund;
+    }
+    this.monthDemolishRefundsCents += refund;
+    coaster.isCircuitClosed = false;
+    coaster.ratings = null;
+    coaster.trains = [];
+    this.selectedPieceIndex =
+      coaster.pieces.length > 0 ? Math.min(pieceIndex, coaster.pieces.length - 1) : null;
+    return { ok: true, refundedCents: refund };
+  }
+
   demolishBackToPiece(pieceIndex: number): {
     ok: boolean;
     refundedCents: MoneyCents;
