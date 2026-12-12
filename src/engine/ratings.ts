@@ -151,7 +151,9 @@ export function calculateRideRatings(
     -clamp(negG, -2.5, 0.0) * (15728 / W_DIV) +
     Math.min(1.5, latG) * (26214 / W_DIV);
   const subGI =
-    posG * (52428 / W_DIV) + Math.max(0, -(negG - 1.0)) * (52428 / W_DIV) + latG;
+    Math.max(0, posG - 1.0) * 0.5 +
+    Math.max(0, -negG) * 0.5 +
+    latG * 0.75;
   const subGN =
     posG * (17039 / W_DIV) +
     Math.max(0, -(negG - 1.0)) * (14563 / W_DIV) +
